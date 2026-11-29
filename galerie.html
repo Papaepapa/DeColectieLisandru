@@ -59,6 +59,7 @@
     .btn.ghost { background: transparent; color: var(--gold); }
     .btn svg { width: 14px; height: 14px; }
     footer { position: relative; z-index: 1; padding: 2.4rem clamp(1.2rem,5vw,3.4rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; text-align: center; }
+    .site-purpose { margin-top: .55rem; }
 
     /* Cinematic tinted backgrounds per subject (no external images) */
     .p-vie   { background: radial-gradient(ellipse at 30% 20%, rgba(120,150,90,.22), transparent 55%), linear-gradient(150deg, #23281a 0%, #14170e 55%, #0b0c08 100%); }
@@ -218,7 +219,7 @@
 
         <div class="cta-row">
           <p>Fiecare imagine face parte din aceeași poveste — cea din spatele fiecărei sticle numerotate.</p>
-          <a href="colectie.html" class="btn">Alege sticla ta
+          <a href="colectie.html" class="btn">Explorează colecția
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
           </a>
           <a href="index.html#poveste" class="btn ghost">Povestea noastră</a>
@@ -227,7 +228,7 @@
     </section>
   </main>
 
-  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul de alcool este interzis minorilor.</footer>
+  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="site-purpose">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

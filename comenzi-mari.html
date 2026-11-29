@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Solicită o ofertă pentru comenzi de vin LISANDRU în cantități mari, pentru restaurante, evenimente și cadouri." />
-  <title>Comenzi în cantități mari · LISANDRU</title>
+  <meta name="description" content="O prezentare a cramei și a valorilor din spatele vinurilor LISANDRU DeColecție." />
+  <title>Despre crama LISANDRU · LISANDRU DeColecție</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
@@ -88,100 +88,27 @@
   <main>
     <div class="container order-grid">
       <section>
-        <span class="eyebrow">Comenzi pentru grupuri și parteneri</span>
-        <h1>Comandă vin pentru <em>momente speciale.</em></h1>
-        <p class="intro">Pentru evenimente, restaurant, echipă sau cadouri, spune-ne de câte sticle ai nevoie. Revenim cu detalii despre disponibilitate, preț și livrare.</p>
+        <span class="eyebrow">Crama LISANDRU</span>
+        <h1>Un vin cu <em>rădăcini.</em></h1>
+        <p class="intro">LISANDRU DeColecție este povestea unei familii, a unei vii și a răbdării cu care fiecare recoltă își urmează drumul spre pivniță.</p>
 
-        <div class="use-cases" aria-label="Pentru ce poți solicita o comandă">
-          <div class="use-case"><span>01</span><p>Restaurante, pensiuni și locații de evenimente</p></div>
-          <div class="use-case"><span>02</span><p>Nunți, aniversări și evenimente private</p></div>
-          <div class="use-case"><span>03</span><p>Cadouri pentru echipe, clienți și parteneri</p></div>
+        <div class="use-cases" aria-label="Repere din povestea cramei">
+          <div class="use-case"><span>01</span><p>O tradiție de familie transmisă între generații</p></div>
+          <div class="use-case"><span>02</span><p>O vie îngrijită în ritmul anotimpurilor</p></div>
+          <div class="use-case"><span>03</span><p>O colecție de sticle numerotate, prezentată aici</p></div>
         </div>
 
-        <p class="notice"><strong>În afara colecției numerotate.</strong> Aceasta este o solicitare pentru vinul disponibil în cantități mai mari, nu o rezervare a sticlelor individuale din Lotul 01. Comanda se confirmă după ce discutăm detaliile.</p>
+        <p class="notice"><strong>Despre acest site.</strong> Pagina are exclusiv scop de prezentare. Nu sunt disponibile comenzi, rezervări comerciale sau cumpărături online.</p>
       </section>
 
-      <form class="order-card" id="bulkOrderForm">
-        <span class="eyebrow">Solicită o ofertă</span>
-        <h2>Spune-ne ce <em>ai nevoie.</em></h2>
-        <p class="card-intro">Completează formularul și revenim pentru confirmarea comenzii.</p>
-
-        <div class="field">
-          <label for="orderName">Nume și prenume *</label>
-          <input id="orderName" name="name" autocomplete="name" required />
-        </div>
-        <div class="field">
-          <label for="orderEmail">Adresă de email *</label>
-          <input id="orderEmail" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <label for="orderPhone">Telefon *</label>
-          <input id="orderPhone" name="phone" type="tel" autocomplete="tel" required />
-        </div>
-        <div class="field">
-          <label for="orderQuantity">Cantitate dorită (sticle) *</label>
-          <input id="orderQuantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="De exemplu, 24" required />
-          <small class="quantity-hint">Introdu numărul de sticle; discutăm împreună disponibilitatea și livrarea.</small>
-        </div>
-        <div class="field">
-          <label for="orderPurpose">Tipul comenzii</label>
-          <select id="orderPurpose" name="purpose">
-            <option value="Persoană fizică">Persoană fizică</option>
-            <option value="Restaurant sau HoReCa">Restaurant sau HoReCa</option>
-            <option value="Eveniment">Eveniment</option>
-            <option value="Cadouri corporate">Cadouri corporate</option>
-            <option value="Magazin sau distribuitor">Magazin sau distribuitor</option>
-            <option value="Altul">Altul</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="orderMessage">Detalii suplimentare</label>
-          <textarea id="orderMessage" name="message" placeholder="Localitatea livrării, data evenimentului sau alte detalii utile"></textarea>
-        </div>
-        <button class="submit" type="submit">
-          Trimite solicitarea
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
-        <p class="feedback" id="orderFeedback" role="status" aria-live="polite"></p>
-        <p class="privacy-note">Trimiterea formularului nu reprezintă confirmarea unei comenzi sau a unui preț.</p>
-      </form>
+      <section class="order-card" aria-label="Despre colecție">
+        <span class="eyebrow">Colecția</span>
+        <h2>Fiecare sticlă,<br><em>o parte din poveste.</em></h2>
+        <p class="card-intro">Explorează colecția numerotată și descoperă detaliile fiecărui exemplar. Poți trimite o apreciere, fără ca aceasta să fie o rezervare sau o comandă.</p>
+        <a class="submit" href="colectie.html">Explorează colecția</a>
+      </section>
     </div>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://lblfiwlartqjkpkjquqb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_yFf5skpAQs31kDaiq4ya0g_hRgeu0Bs';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const orderForm = document.getElementById('bulkOrderForm');
-    const orderFeedback = document.getElementById('orderFeedback');
-
-    orderForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const submitButton = orderForm.querySelector('button[type="submit"]');
-      const formData = new FormData(orderForm);
-      submitButton.disabled = true;
-      orderFeedback.textContent = 'Se trimite solicitarea...';
-
-      try {
-        const { error } = await db.from('cereri_comenzi_vin').insert({
-          nume: String(formData.get('name') || '').trim(),
-          email: String(formData.get('email') || '').trim(),
-          telefon: String(formData.get('phone') || '').trim(),
-          cantitate: Number(formData.get('quantity')),
-          tip_comanda: String(formData.get('purpose') || '').trim(),
-          mesaj: String(formData.get('message') || '').trim()
-        });
-        if (error) throw error;
-        orderForm.reset();
-        orderFeedback.textContent = 'Solicitarea a fost trimisă. Te vom contacta pentru confirmarea detaliilor.';
-      } catch (error) {
-        console.error('Nu s-a putut trimite solicitarea pentru cantitate mare.', error);
-        orderFeedback.textContent = 'Nu am putut trimite solicitarea. Încearcă din nou sau contactează-ne direct.';
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
-  </script>
+  <footer>© LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="privacy-note">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
 </body>
 </html>

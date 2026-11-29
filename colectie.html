@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Alege și rezervă o sticlă numerotată LISANDRU DeColecție." />
-  <title>Colecția numerotată · LISANDRU DeColecție</title>
+  <meta name="description" content="Explorează colecția numerotată LISANDRU DeColecție. Site exclusiv de prezentare, fără vânzare." />
+  <title>Explorează colecția · LISANDRU DeColecție</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
@@ -43,32 +43,18 @@
     h1 { max-width: 11ch; color: var(--ivory); font-size: clamp(2.8rem,7vw,5.2rem); }
     h1 em, h2 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 400; }
     .lead { max-width: 57ch; margin-top: 1.2rem; color: var(--muted); font-size: 1.05rem; }
-    .summary { display: flex; gap: 2rem; flex-shrink: 0; padding: 1rem 0 1rem 2rem; border-left: 1px solid var(--line); }
-    .summary strong { display: block; color: var(--gold); font: 400 2rem/1 'Playfair Display', serif; }
-    .summary span { display: block; margin-top: .4rem; color: var(--muted); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; }
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.2rem; }
-    .filters { display: inline-flex; border: 1px solid var(--line); }
-    .filter { min-height: 42px; padding: .7rem 1rem; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .65rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
-    .filter:last-child { border-right: 0; }
-    .filter.active { background: var(--gold); color: var(--black); }
-    .legend { display: flex; gap: 1.2rem; color: var(--muted); font-size: .72rem; }
-    .legend span { display: flex; align-items: center; gap: .45rem; }
-    .legend-dot { width: 8px; height: 8px; border: 1px solid var(--gold); }
-    .legend-dot.reserved { border-color: #6d6860; background: #393631; }
+    .collection-hint { margin-bottom: 1.2rem; color: var(--muted); font-size: .82rem; }
     .bottle-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .65rem; }
     .bottle-option { position: relative; min-width: 0; min-height: 116px; padding: .75rem .25rem .6rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); color: var(--cream); cursor: pointer; transition: border-color .25s,background .25s,transform .25s; }
-    .bottle-option:hover:not(.is-reserved),
-    .bottle-option:focus-visible:not(.is-reserved) { border-color: var(--gold); background: rgba(198,162,80,.08); transform: translateY(-3px); }
+    .bottle-option:hover,
+    .bottle-option:focus-visible { border-color: var(--gold); background: rgba(198,162,80,.08); transform: translateY(-3px); }
     .bottle-option:hover .bottle-tooltip,
     .bottle-option:focus-visible .bottle-tooltip { opacity: 1; transform: translate(-50%, calc(-100% - .55rem)); }
-    .bottle-option.selected { border-color: var(--gold); background: rgba(198,162,80,.15); box-shadow: inset 0 0 0 1px var(--gold); }
-    .bottle-option[aria-disabled="true"] { cursor: not-allowed; opacity: .43; }
     .mini-bottle { display: block; position: relative; width: 24px; height: 60px; margin: 0 auto .55rem; border: 1px solid rgba(198,162,80,.55); border-radius: 5px 5px 3px 3px; background: linear-gradient(90deg,#0c0b09,#29241b 45%,#0b0a08); }
     .mini-bottle::before { content: ""; position: absolute; width: 9px; height: 17px; top: -14px; left: 6px; border: 1px solid rgba(198,162,80,.55); border-bottom: 0; background: #15120e; }
     .mini-bottle::after { content: ""; position: absolute; inset: 23px 3px 8px; border: 1px solid rgba(198,162,80,.55); background: var(--cream); }
     .bottle-number { display: block; font: 400 .86rem 'Playfair Display', serif; letter-spacing: .08em; }
     .bottle-state { display: block; min-height: 13px; margin-top: .2rem; color: var(--gold); font-size: .48rem; letter-spacing: .12em; text-transform: uppercase; }
-    .bottle-option[aria-disabled="true"] .bottle-state { color: var(--cream); }
     .bottle-tooltip { position: absolute; left: 50%; top: 0; z-index: 6; width: 270px; padding: .8rem .9rem .9rem; border: 1px solid rgba(198,162,80,.42); background: rgba(14,13,12,.96); color: var(--cream); text-align: left; opacity: 0; pointer-events: none; transform: translate(-50%, calc(-100% - .25rem)); transition: opacity .2s, transform .2s; }
     .bottle-tooltip::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; border-right: 1px solid rgba(198,162,80,.42); border-bottom: 1px solid rgba(198,162,80,.42); background: rgba(14,13,12,.96); transform: translateX(-50%) rotate(45deg); }
     .bottle-tooltip strong { display: block; margin-bottom: .3rem; color: var(--ivory); font: 400 .95rem/1.2 'Playfair Display', serif; letter-spacing: .08em; }
@@ -87,27 +73,30 @@
     .bottle-modal-copy p { margin-top: .45rem; color: var(--muted); }
     .bottle-modal-copy p strong { color: var(--gold); font-weight: 500; }
     .bottle-modal-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
-    .btn.btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
-    .btn.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 1rem 2rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
-    .btn[aria-disabled="true"] { opacity: .42; pointer-events: none; }
-    .reservation { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem,7vw,6rem); margin-top: clamp(5rem,10vw,8rem); padding-top: clamp(4rem,8vw,6rem); border-top: 1px solid var(--line); }
-    .reservation h2 { color: var(--ivory); font-size: clamp(2.1rem,5vw,3.5rem); }
-    .reservation-note { max-width: 42ch; margin-top: 1.2rem; color: var(--muted); }
-    form { display: grid; gap: 1rem; }
+    .appreciation { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem,7vw,6rem); margin-top: clamp(5rem,10vw,8rem); padding-top: clamp(4rem,8vw,6rem); border-top: 1px solid var(--line); }
+    .appreciation h2 { color: var(--ivory); font: 400 clamp(2.1rem,5vw,3.5rem)/1.1 'Playfair Display', serif; }
+    .appreciation h2 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+    .appreciation-note { max-width: 42ch; margin-top: 1.2rem; color: var(--muted); }
+    .selected-bottle { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--line); color: var(--gold); }
+    .appreciation-form { display: grid; gap: 1rem; }
+    .field label { display: block; margin-bottom: .35rem; color: var(--cream); font-size: .76rem; }
     .field input, .field textarea { width: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); outline: 0; background: transparent; color: var(--cream); }
     .field input:focus, .field textarea:focus { border-color: var(--gold); }
     .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
-    .field textarea { min-height: 125px; resize: vertical; }
-    .feedback { min-height: 1.4em; color: var(--gold); font-size: .8rem; }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .consent-field { display: flex; align-items: flex-start; gap: .7rem; color: var(--muted); font-size: .76rem; }
+    .consent-field input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .25rem; accent-color: var(--gold); }
+    .btn.btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
+    .btn.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 1rem 2rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+    .appreciation-feedback { min-height: 1.4em; margin-top: 1rem; color: var(--gold); font-size: .8rem; }
     footer { position: relative; z-index: 1; padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .72rem; }
-    @media (max-width: 900px) { .bottle-grid { grid-template-columns: repeat(5,minmax(0,1fr)); } .reservation { grid-template-columns: 1fr; } }
+    .site-purpose { margin-top: .55rem; }
+    @media (max-width: 900px) { .bottle-grid { grid-template-columns: repeat(5,minmax(0,1fr)); } .appreciation { grid-template-columns: 1fr; } }
     @media (max-width: 600px) {
       .site-header { min-height: 76px; } .brand { font-size: .95rem; } .brand svg { display: none; } .back-link span { display: none; }
-      .picker-head, .toolbar { align-items: stretch; flex-direction: column; }
-      .summary { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
-      .filters { display: grid; grid-template-columns: repeat(3,1fr); } .filter { padding-inline: .3rem; }
-      .legend { flex-wrap: wrap; } .bottle-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; }
+      .picker-head { align-items: stretch; flex-direction: column; }
+      .bottle-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; }
       .bottle-option { min-height: 108px; }
       .bottle-modal-grid { grid-template-columns: 1fr; }
       .bottle-modal-grid img { height: 220px; }
@@ -131,43 +120,47 @@
         <div class="picker-head">
           <div>
             <span class="eyebrow">Lot 01 · <span id="collectionTotalLabel">0</span> exemplare</span>
-            <h1>Alege sticla <em>ta.</em></h1>
-            <p class="lead">Fiecare exemplar poartă propriul număr. Sticlele rezervate rămân vizibile în colecție, dar nu mai pot fi selectate.</p>
-          </div>
-          <div class="summary" aria-live="polite">
-            <div><strong id="availableCount">0</strong><span>Disponibile</span></div>
-            <div><strong id="reservedCount">0</strong><span>Rezervate</span></div>
+            <h1>Explorează <em>colecția.</em></h1>
+            <p class="lead">Fiecare exemplar poartă propriul număr. Explorează sticlele și trimite o apreciere pentru cea care îți place.</p>
           </div>
         </div>
 
-        <div class="toolbar">
-          <div class="filters" role="group" aria-label="Filtrează sticlele">
-            <button class="filter active" type="button" data-filter="all">Toate</button>
-            <button class="filter" type="button" data-filter="available">Disponibile</button>
-            <button class="filter" type="button" data-filter="reserved">Rezervate</button>
-          </div>
-          <div class="legend" aria-label="Legendă disponibilitate">
-            <span><i class="legend-dot"></i> Disponibilă</span>
-            <span><i class="legend-dot reserved"></i> Rezervată</span>
-          </div>
-        </div>
+        <p class="collection-hint">Atinge sau selectează o sticlă pentru a o explora.</p>
 
         <div class="bottle-grid" id="bottleGrid" aria-label="Colecția de sticle"></div>
 
-        <section class="reservation" id="rezervare">
+        <section class="appreciation" id="apreciere">
           <div>
-            <span class="eyebrow">Rezervare</span>
-            <h2>Sticla aleasă,<br><em>păstrată pentru tine.</em></h2>
-            <p class="reservation-note">Completează datele, iar noi te vom contacta pentru confirmare, plată și livrare.</p>
+            <span class="eyebrow">Apreciere</span>
+            <h2>Spune-ne ce sticlă <em>ți-a plăcut.</em></h2>
+            <p class="appreciation-note">Aprecierea ta este doar un mesaj despre colecție. Nu reprezintă o rezervare, o comandă sau o intenție de cumpărare.</p>
+            <p class="selected-bottle" id="selectedBottleLabel" aria-live="polite">Selectează mai întâi o sticlă din colecție.</p>
           </div>
-          <form id="reservationForm" aria-label="Formular de rezervare">
-            <div class="field"><input type="text" name="name" placeholder="Nume și prenume" required /></div>
-            <div class="field"><input type="email" name="email" placeholder="Adresă de email" required /></div>
-            <div class="field"><input type="tel" name="phone" placeholder="Telefon (opțional)" /></div>
-            <div class="field"><textarea id="reservationMessage" name="message" placeholder="Mesajul tău"></textarea></div>
+          <form class="appreciation-form" id="appreciationForm" aria-label="Formular de apreciere a colecției">
+            <div class="field">
+              <label for="appreciationName">Nume și prenume *</label>
+              <input id="appreciationName" name="name" type="text" maxlength="120" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="appreciationEmail">Adresă de email *</label>
+              <input id="appreciationEmail" name="email" type="email" maxlength="160" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="appreciationPhone">Telefon (opțional)</label>
+              <input id="appreciationPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="appreciationMessage">Mesaj (opțional)</label>
+              <textarea id="appreciationMessage" name="message" maxlength="1500" placeholder="Ce ți-a atras atenția la această sticlă?"></textarea>
+            </div>
             <input type="hidden" id="selectedBottleInput" name="bottle" />
-            <button class="btn" type="submit">Trimite rezervarea</button>
-            <p class="feedback" id="formFeedback" role="status"></p>
+            <label class="consent-field" for="appreciationConsent">
+              <input id="appreciationConsent" name="consent" type="checkbox" required />
+              <span>Sunt de acord ca datele completate să fie trimise către LISANDRU pentru înregistrarea aprecierii.</span>
+            </label>
+            <p class="privacy-note">Datele sunt trimise în baza de date a site-ului doar pentru înregistrarea aprecierii. Formularul nu transmite o comandă sau o rezervare și nu înscrie datele la comunicări comerciale.</p>
+            <button class="btn" type="submit">Trimite aprecierea</button>
+            <p class="appreciation-feedback" id="appreciationFeedback" role="status" aria-live="polite"></p>
           </form>
         </section>
       </div>
@@ -181,19 +174,19 @@
         <img id="modalBottleImage" src="./no01100.png" alt="Preview sticla selectata" loading="lazy" decoding="async" />
         <div class="bottle-modal-copy">
           <h3 id="modalBottleTitle">Sticla 000</h3>
-          <p id="modalBottleMeta">Disponibila · Lot 01 · 750 ml · valoare inestimabila</p>
+          <p id="modalBottleMeta">Lot 01 · 750 ml</p>
           <p id="modalBottleProfile"><strong>Profil:</strong> Vanilie, stejar fin, final catifelat</p>
-          <p id="modalBottleHint">Alege sticla pentru a continua catre formularul de rezervare.</p>
+          <p id="modalBottleHint">Poți selecta această sticlă și apoi trimite o apreciere prin formular.</p>
           <div class="bottle-modal-actions">
-            <button class="btn" id="modalSelectBottle" type="button">Alege sticla</button>
-            <button class="btn btn-ghost" id="modalCloseBottom" type="button">Inchide</button>
+            <button class="btn" id="modalAppreciateBottle" type="button">Apreciez această sticlă</button>
+            <button class="btn btn-ghost" id="modalCloseBottom" type="button">Închide</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul de alcool este interzis minorilor.</footer>
+  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="site-purpose">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
 
   <script src="harvest-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -202,29 +195,27 @@
     const SUPABASE_URL = 'https://lblfiwlartqjkpkjquqb.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_yFf5skpAQs31kDaiq4ya0g_hRgeu0Bs';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    const reservedBottles = new Set();
     const bottleGrid = document.getElementById('bottleGrid');
-    const selectedBottleInput = document.getElementById('selectedBottleInput');
-    const reservationMessage = document.getElementById('reservationMessage');
-    const formFeedback = document.getElementById('formFeedback');
     const bottleModal = document.getElementById('bottleModal');
     const modalBottleImage = document.getElementById('modalBottleImage');
     const modalBottleTitle = document.getElementById('modalBottleTitle');
     const modalBottleMeta = document.getElementById('modalBottleMeta');
     const modalBottleProfile = document.getElementById('modalBottleProfile');
     const modalBottleHint = document.getElementById('modalBottleHint');
-    const modalSelectBottle = document.getElementById('modalSelectBottle');
+    const modalAppreciateBottle = document.getElementById('modalAppreciateBottle');
+    const selectedBottleInput = document.getElementById('selectedBottleInput');
+    const selectedBottleLabel = document.getElementById('selectedBottleLabel');
+    const appreciationFeedback = document.getElementById('appreciationFeedback');
     const modalCloseTop = document.getElementById('modalCloseTop');
     const modalCloseBottom = document.getElementById('modalCloseBottom');
-    let selectedBottle = null;
-    let activeFilter = 'all';
     let previewBottle = null;
+    let selectedBottle = null;
     const formatBottleNumber = number => String(number).padStart(3, '0');
     document.getElementById('collectionTotalLabel').textContent = totalBottles;
     bottleGrid.setAttribute('aria-label', `Colecția de ${totalBottles} de sticle`);
 
     function getBottleImageSrc(number) {
+      if (number > 7) return './poza.webp';
       return `./no${String(number).padStart(2, '0')}100.png`;
     }
 
@@ -235,31 +226,16 @@
       return '076-100 · Pruna coapta, nucsoara, final prelung';
     }
 
-    function getBottleDetails(number) {
-      const isReserved = reservedBottles.has(number);
-      const status = isReserved ? 'Rezervata' : selectedBottle === number ? 'Aleasa' : 'Disponibila';
-      return {
-        number: formatBottleNumber(number),
-        status,
-        profile: getBottleProfile(number),
-        lot: 'Lot 01',
-        volume: '750 ml',
-        price: 'valoare inestimabila'
-      };
-    }
-
     function updateBottleModal(number) {
-      const details = getBottleDetails(number);
-      const isReserved = reservedBottles.has(number);
+      const formattedNumber = formatBottleNumber(number);
       modalBottleImage.src = getBottleImageSrc(number);
-      modalBottleTitle.textContent = `Sticla ${details.number}`;
-      modalBottleMeta.textContent = `${details.status} · ${details.lot} · ${details.volume} · ${details.price}`;
-      modalBottleProfile.innerHTML = `<strong>Profil:</strong> ${details.profile}`;
-      modalBottleHint.textContent = isReserved
-        ? 'Aceasta sticla este rezervata si nu mai poate fi selectata.'
-        : 'Alege sticla pentru a continua catre formularul de rezervare.';
-      modalSelectBottle.textContent = selectedBottle === number ? 'Sticla deja aleasa' : 'Alege sticla';
-      modalSelectBottle.setAttribute('aria-disabled', isReserved ? 'true' : 'false');
+      modalBottleImage.alt = number > 7
+        ? `Sticlă LISANDRU, imagine de prezentare pentru exemplarul ${formattedNumber}`
+        : `Sticlă LISANDRU ${formattedNumber}`;
+      modalBottleTitle.textContent = `Sticla ${formattedNumber}`;
+      modalBottleMeta.textContent = 'Lot 01 · 750 ml';
+      modalBottleProfile.innerHTML = `<strong>Profil:</strong> ${getBottleProfile(number)}`;
+      modalBottleHint.textContent = 'Selectează această sticlă pentru a completa formularul de apreciere. Aceasta nu este o rezervare.';
     }
 
     function openBottleModal(number) {
@@ -275,67 +251,32 @@
       bottleModal.setAttribute('aria-hidden', 'true');
     }
 
-    async function loadReservations() {
-      try {
-        const { data, error } = await db.from('rezervari').select('bottle');
-        if (error) throw error;
-        reservedBottles.clear();
-        (data || []).forEach(item => reservedBottles.add(Number(item.bottle)));
-      } catch (err) {
-        formFeedback.textContent = 'Nu am putut încărca disponibilitatea. Reîncarcă pagina.';
-      }
-      updateAvailability();
-      renderBottles();
-    }
-
-    function updateAvailability() {
-      document.getElementById('availableCount').textContent = totalBottles - reservedBottles.size;
-      document.getElementById('reservedCount').textContent = reservedBottles.size;
-    }
-
     function renderBottles() {
       bottleGrid.innerHTML = '';
       for (let number = 1; number <= totalBottles; number += 1) {
-        const isReserved = reservedBottles.has(number);
-        if (activeFilter === 'available' && isReserved) continue;
-        if (activeFilter === 'reserved' && !isReserved) continue;
         const option = document.createElement('button');
         option.type = 'button';
-        option.className = `bottle-option${selectedBottle === number ? ' selected' : ''}${isReserved ? ' is-reserved' : ''}`;
+        option.className = 'bottle-option';
         option.dataset.number = number;
-        option.setAttribute('aria-label', `Sticla ${formatBottleNumber(number)} - ${isReserved ? 'rezervată' : 'disponibilă'}`);
-        option.setAttribute('aria-disabled', isReserved ? 'true' : 'false');
-        option.setAttribute('aria-pressed', selectedBottle === number ? 'true' : 'false');
-        const bottleStatus = isReserved ? 'Rezervata' : selectedBottle === number ? 'Aleasa' : 'Disponibila';
-        option.innerHTML = `<span class="mini-bottle" aria-hidden="true"></span><span class="bottle-number">${formatBottleNumber(number)}</span><span class="bottle-state">${isReserved ? 'Rezervată' : selectedBottle === number ? 'Aleasă' : 'Disponibilă'}</span><span class="bottle-tooltip" aria-hidden="true"><img src="${getBottleImageSrc(number)}" alt="" loading="lazy" decoding="async"><strong>Sticla ${formatBottleNumber(number)}</strong><small>${bottleStatus} · Lot 01 · 750 ml · valoare inestimabila</small><em>${getBottleProfile(number)}</em></span>`;
+        option.setAttribute('aria-label', `Explorează sticla ${formatBottleNumber(number)}`);
+        option.innerHTML = `<span class="mini-bottle" aria-hidden="true"></span><span class="bottle-number">${formatBottleNumber(number)}</span><span class="bottle-state">Explorează</span><span class="bottle-tooltip" aria-hidden="true"><img src="${getBottleImageSrc(number)}" alt="" loading="lazy" decoding="async"><strong>Sticla ${formatBottleNumber(number)}</strong><small>Lot 01 · 750 ml</small><em>${getBottleProfile(number)}</em></span>`;
         option.addEventListener('click', () => openBottleModal(number));
         bottleGrid.appendChild(option);
       }
     }
 
-    function selectBottle(number) {
-      selectedBottle = number;
-      const formattedNumber = formatBottleNumber(number);
-      selectedBottleInput.value = formattedNumber;
-      reservationMessage.value = `Doresc să rezerv sticla nr. ${formattedNumber} din Lotul 01.`;
-      formFeedback.textContent = `Ai ales sticla nr. ${formattedNumber}. Completeaza formularul pentru rezervare.`;
-      renderBottles();
+    function selectBottleForAppreciation() {
+      if (!previewBottle) return;
+      selectedBottle = previewBottle;
+      selectedBottleInput.value = String(selectedBottle);
+      selectedBottleLabel.textContent = `Sticla nr. ${formatBottleNumber(selectedBottle)} · Lot 01`;
+      appreciationFeedback.textContent = '';
       closeBottleModal();
-      document.getElementById('rezervare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('apreciere').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('appreciationName').focus({ preventScroll: true });
     }
 
-    document.querySelectorAll('.filter').forEach(button => {
-      button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter;
-        document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
-        renderBottles();
-      });
-    });
-
-    modalSelectBottle.addEventListener('click', () => {
-      if (!previewBottle || reservedBottles.has(previewBottle)) return;
-      selectBottle(previewBottle);
-    });
+    modalAppreciateBottle.addEventListener('click', selectBottleForAppreciation);
     modalCloseTop.addEventListener('click', closeBottleModal);
     modalCloseBottom.addEventListener('click', closeBottleModal);
     bottleModal.addEventListener('click', event => {
@@ -345,55 +286,54 @@
       if (event.key === 'Escape' && bottleModal.classList.contains('is-open')) closeBottleModal();
     });
 
-    document.getElementById('reservationForm').addEventListener('submit', async event => {
+    document.getElementById('appreciationForm').addEventListener('submit', async event => {
       event.preventDefault();
       if (!selectedBottle) {
-        formFeedback.textContent = 'Alege mai întâi o sticlă disponibilă.';
+        appreciationFeedback.textContent = 'Selectează mai întâi sticla pentru care dorești să lași o apreciere.';
         bottleGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
+
       const form = event.currentTarget;
       const submitButton = form.querySelector('button[type="submit"]');
-      const formattedNumber = formatBottleNumber(selectedBottle);
-
+      const formData = new FormData(form);
+      const bottleNumber = formatBottleNumber(selectedBottle);
       submitButton.disabled = true;
-      formFeedback.textContent = 'Se trimite rezervarea…';
+      appreciationFeedback.textContent = 'Se trimite aprecierea...';
 
       try {
-        const detail = {
+        const { error } = await db.from('aprecieri_colectie').insert({
           bottle: selectedBottle,
-          nume: (form.name.value || '').trim(),
-          email: (form.email.value || '').trim(),
-          telefon: (form.phone.value || '').trim(),
-          mesaj: (form.message.value || '').trim()
-        };
-        const { error } = await db.from('rezervari').insert(detail);
-        if (error) {
-          if (error.code === '23505') {
-            formFeedback.textContent = 'Ne pare rău, sticla tocmai a fost rezervată de altcineva. Alege alta.';
-            selectedBottle = null;
-            selectedBottleInput.value = '';
-            await loadReservations();
-            return;
-          }
-          throw error;
-        }
+          nume: String(formData.get('name') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          telefon: String(formData.get('phone') || '').trim(),
+          mesaj: String(formData.get('message') || '').trim(),
+          consimtamant: formData.get('consent') === 'on'
+        });
+        if (error) throw error;
 
-        reservedBottles.add(selectedBottle);
+        form.reset();
         selectedBottle = null;
         selectedBottleInput.value = '';
-        form.reset();
-        formFeedback.textContent = `Sticla nr. ${formattedNumber} a fost rezervată. Te vom contacta pentru confirmare.`;
-        await loadReservations();
-      } catch (err) {
-        formFeedback.textContent = 'A apărut o eroare la trimitere. Încearcă din nou.';
+        selectedBottleLabel.textContent = 'Selectează mai întâi o sticlă din colecție.';
+        appreciationFeedback.textContent = `Aprecierea pentru sticla nr. ${bottleNumber} a fost înregistrată. Nu este o rezervare sau o comandă.`;
+      } catch (error) {
+        console.error('Nu s-a putut înregistra aprecierea colecției.', error);
+        const code = error && error.code;
+        if (code === 'PGRST205' || code === '42P01') {
+          appreciationFeedback.textContent = 'Formularul nu este configurat în baza de date. Rulează scriptul supabase-aprecieri.sql.';
+        } else if (code === '42501') {
+          appreciationFeedback.textContent = 'Baza de date a refuzat aprecierea. Verifică permisiunile din Supabase.';
+        } else {
+          appreciationFeedback.textContent = 'Aprecierea nu a putut fi trimisă. Încearcă din nou mai târziu.';
+        }
       } finally {
         submitButton.disabled = false;
       }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
-    loadReservations();
+    renderBottles();
   </script>
 </body>
 </html>
