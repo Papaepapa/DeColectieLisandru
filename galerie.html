@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Galerie foto LISANDRU DeColecție – struguri, vie, cramă, butoaie și pivnița familiei. Imagini din spatele fiecărei sticle." />
+  <meta name="description" content="Galerie foto LISANDRU DeColecție – via familiei de la Izvor, sticlele numerotate, sigiliile și cutiile din lemn." />
   <title>Galerie foto · LISANDRU DeColecție</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -23,7 +26,9 @@
     html { scroll-behavior: smooth; }
     body { min-height: 100vh; background: var(--black); color: var(--cream); font: 300 16px/1.7 'Jost', sans-serif; -webkit-font-smoothing: antialiased; }
     body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(74,53,39,.38), transparent 68%); }
+    body.lightbox-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
     ::selection { background: var(--gold); color: var(--black); }
     .container { width: min(1180px, 90%); margin-inline: auto; }
     .site-header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 92px; padding-inline: clamp(1.2rem,5vw,3.4rem); border-bottom: 1px solid var(--line); background: rgba(14,13,12,.82); backdrop-filter: blur(14px); }
@@ -40,42 +45,58 @@
     h1 { max-width: 16ch; color: var(--ivory); font: 400 clamp(2.6rem,6vw,4.6rem)/1.1 'Playfair Display', serif; }
     h1 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; }
     .lead { max-width: 60ch; margin-top: 1.2rem; color: var(--muted); font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 220px; gap: 1rem; margin-top: clamp(2.5rem,5vw,4rem); }
-    .shot { position: relative; overflow: hidden; border: 1px solid var(--line); grid-column: span 4; grid-row: span 1; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 1rem; margin-top: clamp(2.5rem,5vw,4rem); }
+    .shot { position: relative; overflow: hidden; margin: 0; border: 1px solid var(--line); background: #0f0e0b; grid-column: span 3; grid-row: span 1; cursor: zoom-in; }
     .shot.wide { grid-column: span 6; }
     .shot.tall { grid-row: span 2; }
     .shot.big { grid-column: span 6; grid-row: span 2; }
-    .shot .photo { position: absolute; inset: 0; }
-    .shot .photo::after { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 2px, transparent 2px 6px); }
-    .shot .glow { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-    .shot .meta { position: absolute; left: 1.2rem; bottom: 1.1rem; z-index: 3; }
-    .shot .meta .k { display: block; color: var(--gold); font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; }
-    .shot .meta .t { display: block; margin-top: .3rem; color: var(--ivory); font: 400 1.35rem 'Cormorant Garamond', serif; font-style: italic; }
-    .shot::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(10,9,8,.85) 0%, rgba(10,9,8,.15) 45%, transparent 75%); transition: opacity .4s; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .shot:hover img, .shot:focus-visible img { transform: scale(1.05); }
+    .shot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .shot::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(10,9,8,.85) 0%, rgba(10,9,8,.1) 40%, transparent 70%); transition: opacity .4s; pointer-events: none; }
     .shot:hover::after { opacity: .7; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(3rem,6vw,4.5rem); padding-top: clamp(2.5rem,5vw,3.5rem); border-top: 1px solid var(--line); align-items: center; }
-    .cta-row p { flex: 1; min-width: 260px; color: var(--muted); font: 400 1.5rem/1.4 'Cormorant Garamond', serif; font-style: italic; }
-    .btn { display: inline-flex; align-items: center; gap: .7rem; min-height: 50px; padding: .9rem 1.9rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
-    .btn.ghost { background: transparent; color: var(--gold); }
-    .btn svg { width: 14px; height: 14px; }
-    footer { position: relative; z-index: 1; padding: 2.4rem clamp(1.2rem,5vw,3.4rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; text-align: center; }
-    .site-purpose { margin-top: .55rem; }
+    .shot .meta { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.1rem; z-index: 3; pointer-events: none; }
+    .shot .meta .k { display: block; color: var(--gold); font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; }
+    .shot .meta .t { display: block; margin-top: .3rem; color: var(--ivory); font: italic 400 1.35rem 'Cormorant Garamond', serif; }
+    .quote-tile { grid-column: span 6; grid-row: span 2; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.8rem,4vw,3rem); border: 1px solid var(--line); background: radial-gradient(ellipse at 30% 20%, rgba(198,162,80,.14), transparent 60%), linear-gradient(150deg, #241e15, #0e0d0c); }
+    .quote-tile p { color: var(--ivory); font: italic 400 clamp(1.5rem,3vw,2.1rem)/1.35 'Cormorant Garamond', serif; }
+    .quote-tile p em { color: var(--gold); }
+    .quote-tile .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 
-    /* Cinematic tinted backgrounds per subject (no external images) */
-    .p-vie   { background: radial-gradient(ellipse at 30% 20%, rgba(120,150,90,.22), transparent 55%), linear-gradient(150deg, #23281a 0%, #14170e 55%, #0b0c08 100%); }
-    .p-struguri { background: radial-gradient(ellipse at 35% 25%, rgba(120,40,70,.28), transparent 55%), linear-gradient(150deg, #2a1622 0%, #180d13 55%, #0b0808 100%); }
-    .p-crama { background: radial-gradient(ellipse at 30% 20%, rgba(198,162,80,.16), transparent 55%), linear-gradient(150deg, #241e15 0%, #14110c 55%, #0c0a08 100%); }
-    .p-butoaie { background: radial-gradient(ellipse at 30% 20%, rgba(150,90,50,.22), transparent 55%), linear-gradient(150deg, #2a1d12 0%, #17100a 55%, #0b0807 100%); }
-    .p-pivnita { background: radial-gradient(ellipse at 50% 10%, rgba(74,53,39,.4), transparent 60%), linear-gradient(160deg, #1a1510 0%, #100c09 60%, #090706 100%); }
-    .p-cules { background: radial-gradient(ellipse at 30% 20%, rgba(160,120,60,.2), transparent 55%), linear-gradient(150deg, #26200f 0%, #171208 55%, #0b0906 100%); }
+    .btn { display: inline-flex; align-items: center; gap: .7rem; min-height: 50px; padding: .9rem 1.9rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: background .25s, color .25s; }
+    .btn:hover { background: transparent; color: var(--gold); }
+    .btn.ghost { background: transparent; color: var(--gold); }
+    .btn.ghost:hover { background: var(--gold); color: var(--black); }
+    .btn svg { width: 14px; height: 14px; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 3.5rem 4.5rem 1.5rem; background: rgba(9,8,7,.94); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .lightbox.is-open { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .lightbox-caption { margin-top: 1rem; text-align: center; }
+    .lightbox-caption .k { display: block; color: var(--gold); font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; }
+    .lightbox-caption .t { color: var(--ivory); font: italic 400 1.4rem 'Cormorant Garamond', serif; }
+    .lb-btn { position: absolute; width: 46px; height: 46px; border: 1px solid var(--line); background: rgba(14,13,12,.7); color: var(--cream); font-size: 1.1rem; cursor: pointer; transition: border-color .25s, color .25s; }
+    .lb-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .lb-close { top: 1rem; right: 1rem; }
+    .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+    footer { position: relative; z-index: 1; padding: 2.4rem clamp(1.2rem,5vw,3.4rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; text-align: center; }
 
     @media (max-width: 860px) {
       .grid { grid-auto-rows: 180px; }
-      .shot, .shot.wide, .shot.big { grid-column: span 6; }
+      .shot, .shot.wide, .shot.big, .quote-tile { grid-column: span 6; }
     }
     @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
-      .shot, .shot.wide, .shot.big, .shot.tall { grid-column: span 1; grid-row: span 1; }
+      .site-header { min-height: 76px; } .brand { font-size: .95rem; } .brand svg { display: none; } .back-link span { display: none; }
+      .grid { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+      .shot, .shot.wide, .shot.big, .shot.tall, .quote-tile { grid-column: span 1; grid-row: span 1; }
+      .shot.tall, .shot.big { grid-row: span 2; }
+      .quote-tile { grid-row: auto; }
+      .lightbox { padding: 4rem .8rem 1rem; }
+      .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
     }
   </style>
 </head>
@@ -92,146 +113,120 @@
     <section class="gallery">
       <div class="container">
         <span class="eyebrow">Galerie foto</span>
-        <h1>Din <em>vie</em> până în pahar.</h1>
-        <p class="lead">Imagini din spatele fiecărei sticle: via de familie, strugurii culeși la timp, crama, butoaiele de stejar și pivnița în care vinul așteaptă răbdător.</p>
+        <h1>Din <em>vie</em> până la sticlă.</h1>
+        <p class="lead">Imagini din spatele fiecărei sticle: via familiei de la Izvor, sticlele numerotate, sigiliile din ceară și cutiile din lemn în care își așteaptă povestea.</p>
 
-        <div class="grid">
-          <figure class="shot big">
-            <div class="photo p-vie">
-              <div class="glow">
-                <svg width="200" height="160" viewBox="0 0 200 160" fill="none" aria-hidden="true">
-                  <img src="IMG_20260924_182549777_HDR.jpg">
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Via de familie</span><span class="t">Rânduri așezate spre soare-apune</span></figcaption>
+        <div class="grid" id="galleryGrid">
+          <figure class="shot big" tabindex="0" data-full="img/via-izvor.webp">
+            <img src="img/via-izvor.webp" alt="Rânduri de vie la apus, în via familiei de la Izvor" loading="lazy" style="object-position:center 60%" />
+            <figcaption class="meta"><span class="k">Via familiei · Izvor</span><span class="t">Rânduri așezate spre soare-apune</span></figcaption>
           </figure>
-
-          <figure class="shot tall">
-            <div class="photo p-struguri">
-              <div class="glow">
-                <svg width="120" height="180" viewBox="0 0 120 180" fill="none" aria-hidden="true">
-                  <path d="M60 30c-4-8-2-16 4-20" stroke="#8faa66" stroke-width="2"/>
-                  <path d="M46 34h28l-6 10H52l-6-10z" fill="#3a2a1e"/>
-                  <g fill="#7a2846">
-                    <circle cx="60" cy="58" r="9"/><circle cx="46" cy="66" r="9"/><circle cx="74" cy="66" r="9"/>
-                    <circle cx="54" cy="80" r="9"/><circle cx="66" cy="80" r="9"/><circle cx="40" cy="82" r="9"/><circle cx="80" cy="82" r="9"/>
-                    <circle cx="60" cy="96" r="9"/><circle cx="48" cy="102" r="9"/><circle cx="72" cy="102" r="9"/>
-                    <circle cx="60" cy="116" r="9"/>
-                  </g>
-                  <g fill="#a34063" opacity=".6">
-                    <circle cx="57" cy="55" r="3"/><circle cx="43" cy="63" r="3"/><circle cx="51" cy="77" r="3"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Struguri</span><span class="t">Culeși copți, la mână</span></figcaption>
+          <figure class="shot tall" tabindex="0" data-full="img/afis-lisandru.webp">
+            <img src="img/afis-lisandru.webp" alt="Sticlă LISANDRU formată din frunze de viță, deasupra viei" loading="lazy" />
+            <figcaption class="meta"><span class="k">Famille Lisandru</span><span class="t">Picături din cer</span></figcaption>
           </figure>
-
-          <figure class="shot">
-            <div class="photo p-cules">
-              <div class="glow">
-                <svg width="130" height="120" viewBox="0 0 130 120" fill="none" aria-hidden="true">
-                  <path d="M25 60h80l-8 40H33l-8-40z" fill="#2a1d12" stroke="#C6A250" stroke-opacity=".5"/>
-                  <path d="M25 60l8-14h64l8 14" stroke="#C6A250" stroke-opacity=".4"/>
-                  <g fill="#7a2846"><circle cx="50" cy="74" r="6"/><circle cx="64" cy="78" r="6"/><circle cx="78" cy="74" r="6"/><circle cx="58" cy="88" r="6"/><circle cx="72" cy="88" r="6"/></g>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Culesul</span><span class="t">Coșuri pline la răsărit</span></figcaption>
+          <figure class="shot tall" tabindex="0" data-full="img/sticla-001.webp">
+            <img src="img/crop-001-sticla.webp" alt="Sticla 001, Începutul" loading="lazy" style="object-position:center top" />
+            <figcaption class="meta"><span class="k">Sticla 001</span><span class="t">Începutul</span></figcaption>
           </figure>
-
-          <figure class="shot">
-            <div class="photo p-crama">
-              <div class="glow">
-                <svg width="150" height="120" viewBox="0 0 150 120" fill="none" aria-hidden="true">
-                  <path d="M20 100V40l55-24 55 24v60" stroke="#C6A250" stroke-opacity=".5" stroke-width="1.3"/>
-                  <path d="M20 100h110M40 100V60h20v40M90 100V60h20v40" stroke="#C6A250" stroke-opacity=".4"/>
-                  <path d="M62 100V78h26v22" stroke="#C6A250" stroke-opacity=".55"/>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Crama</span><span class="t">Casa vinului nostru</span></figcaption>
+          <figure class="shot tall" tabindex="0" data-full="img/sticla-005.webp">
+            <img src="img/crop-005-sticla.webp" alt="Sticla 005, Toamna, suflată manual" loading="lazy" />
+            <figcaption class="meta"><span class="k">Sticla 005</span><span class="t">Toamna, suflată manual</span></figcaption>
           </figure>
-
-          <figure class="shot wide">
-            <div class="photo p-butoaie">
-              <div class="glow">
-                <svg width="220" height="130" viewBox="0 0 220 130" fill="none" aria-hidden="true">
-                  <g stroke="#C6A250" stroke-opacity=".5" stroke-width="1.3" fill="#2a1d12">
-                    <ellipse cx="55" cy="75" rx="34" ry="42"/>
-                    <ellipse cx="130" cy="75" rx="34" ry="42"/>
-                  </g>
-                  <g stroke="#C6A250" stroke-opacity=".35">
-                    <path d="M24 60h62M24 90h62M99 60h62M99 90h62"/>
-                    <circle cx="55" cy="75" r="9"/><circle cx="130" cy="75" r="9"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Butoaie de stejar</span><span class="t">Timpul lucrează în liniște</span></figcaption>
+          <figure class="shot tall" tabindex="0" data-full="img/sticla-006.webp">
+            <img src="img/crop-006-sticla.webp" alt="Sticla 006, Tăcerea, acoperită în ceară neagră" loading="lazy" />
+            <figcaption class="meta"><span class="k">Sticla 006</span><span class="t">Tăcerea, în ceară neagră</span></figcaption>
           </figure>
-
-          <figure class="shot wide">
-            <div class="photo p-pivnita">
-              <div class="glow">
-                <svg width="220" height="130" viewBox="0 0 220 130" fill="none" aria-hidden="true">
-                  <path d="M30 120V50a80 40 0 01160 0v70" stroke="#C6A250" stroke-opacity=".4" stroke-width="1.3"/>
-                  <path d="M70 120V70a40 24 0 0180 0v50" stroke="#C6A250" stroke-opacity=".3"/>
-                  <g fill="#14110c" stroke="#C6A250" stroke-opacity=".5">
-                    <rect x="50" y="86" width="14" height="34" rx="2"/>
-                    <rect x="68" y="86" width="14" height="34" rx="2"/>
-                    <rect x="138" y="86" width="14" height="34" rx="2"/>
-                    <rect x="156" y="86" width="14" height="34" rx="2"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Pivnița</span><span class="t">Unde vinul așteaptă răbdător</span></figcaption>
+          <figure class="shot wide" tabindex="0" data-full="img/crop-006-cutie.webp">
+            <img src="img/crop-006-cutie.webp" alt="Cutie din lemn închis și etichetă legată cu sfoară" loading="lazy" />
+            <figcaption class="meta"><span class="k">Ambalajul</span><span class="t">Păstrată în liniște, în întuneric</span></figcaption>
           </figure>
-
-          <figure class="shot">
-            <div class="photo p-struguri">
-              <div class="glow">
-                <svg width="130" height="120" viewBox="0 0 130 120" fill="none" aria-hidden="true">
-                  <path d="M20 40c30 6 60 6 90 0" stroke="#8faa66" stroke-width="1.6"/>
-                  <path d="M35 44c6 8 14 8 20 0M75 44c6 8 14 8 20 0" stroke="#8faa66" stroke-width="1.4"/>
-                  <g fill="#7a2846"><circle cx="45" cy="66" r="6"/><circle cx="52" cy="74" r="6"/><circle cx="38" cy="74" r="6"/><circle cx="45" cy="84" r="6"/><circle cx="85" cy="66" r="6"/><circle cx="92" cy="74" r="6"/><circle cx="78" cy="74" r="6"/></g>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Vița de vie</span><span class="t">Frunze și ciorchini în august</span></figcaption>
+          <figure class="shot" tabindex="0" data-full="img/crop-002-sigiliu.webp">
+            <img src="img/crop-002-sigiliu.webp" alt="Sigiliu din ceară roșie și numărul sticlei" loading="lazy" style="object-position:center 70%" />
+            <figcaption class="meta"><span class="k">Sigiliul</span><span class="t">Ceară, număr, semnătură</span></figcaption>
           </figure>
-
-          <figure class="shot">
-            <div class="photo p-crama">
-              <div class="glow">
-                <svg width="120" height="130" viewBox="0 0 120 130" fill="none" aria-hidden="true">
-                  <path d="M46 14h28l-4 30a10 10 0 01-20 0l-4-30z" fill="#3a0a14" stroke="#C6A250" stroke-opacity=".5"/>
-                  <path d="M60 74v34M44 108h32" stroke="#C6A250" stroke-opacity=".5"/>
-                  <ellipse cx="60" cy="52" rx="14" ry="5" fill="#7a2846" opacity=".7"/>
-                </svg>
-              </div>
-            </div>
-            <figcaption class="meta"><span class="k">Degustare</span><span class="t">Un roșu cu caracter</span></figcaption>
+          <figure class="shot" tabindex="0" data-full="img/crop-002-cutie.webp">
+            <img src="img/crop-002-cutie.webp" alt="Cutie din lemn deschis cu sticla 002, Rădăcina" loading="lazy" />
+            <figcaption class="meta"><span class="k">Sticla 002</span><span class="t">Rădăcina, în cutia ei</span></figcaption>
           </figure>
-        </div>
-
-        <div class="cta-row">
-          <p>Fiecare imagine face parte din aceeași poveste — cea din spatele fiecărei sticle numerotate.</p>
-          <a href="colectie.html" class="btn">Explorează colecția
-            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
-          </a>
-          <a href="index.html#poveste" class="btn ghost">Povestea noastră</a>
+          <figure class="shot tall" tabindex="0" data-full="img/sticla-003.webp">
+            <img src="img/crop-003-sticla.webp" alt="Sticla 003, Mâna" loading="lazy" style="object-position:center top" />
+            <figcaption class="meta"><span class="k">Sticla 003</span><span class="t">Mâna</span></figcaption>
+          </figure>
+          <figure class="shot tall" tabindex="0" data-full="img/sticla-007.webp">
+            <img src="img/sticla-007.webp" alt="Sticla 007, Bunicul" loading="lazy" style="object-position:center 35%" />
+            <figcaption class="meta"><span class="k">Sticla 007</span><span class="t">Bunicul</span></figcaption>
+          </figure>
+          <div class="quote-tile">
+            <p>Fiecare imagine face parte din aceeași poveste — <em>cea din spatele fiecărei sticle numerotate.</em></p>
+            <div class="actions">
+              <a href="colectie.html" class="btn">Explorează colecția
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+              <a href="via-familiei.html" class="btn ghost">Adoptă o viță</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="site-purpose">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagine mărită" aria-hidden="true">
+    <img id="lightboxImg" alt="" />
+    <div class="lightbox-caption"><span class="k" id="lightboxKicker"></span><span class="t" id="lightboxTitle"></span></div>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Închide">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Imaginea anterioară">←</button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Imaginea următoare">→</button>
+  </div>
+
+  <footer>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const shots = [...document.querySelectorAll('.shot')];
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    let current = -1;
+    let lastFocus = null;
+
+    function show(index) {
+      current = (index + shots.length) % shots.length;
+      const shot = shots[current];
+      lbImg.src = shot.dataset.full;
+      lbImg.alt = shot.querySelector('img').alt;
+      document.getElementById('lightboxKicker').textContent = shot.querySelector('.k').textContent;
+      document.getElementById('lightboxTitle').textContent = shot.querySelector('.t').textContent;
+    }
+    function open(index) {
+      lastFocus = document.activeElement;
+      show(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      document.getElementById('lbClose').focus();
+    }
+    function close() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    shots.forEach((shot, index) => {
+      shot.addEventListener('click', () => open(index));
+      shot.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(index); }
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', () => show(current - 1));
+    document.getElementById('lbNext').addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
   </script>
 </body>
 </html>
