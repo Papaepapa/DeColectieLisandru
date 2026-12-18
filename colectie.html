@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explorează colecția numerotată LISANDRU DeColecție. Site exclusiv de prezentare, fără vânzare." />
-  <title>Explorează colecția · LISANDRU DeColecție</title>
+  <meta name="description" content="Colecția LISANDRU DeColecție: 100 de sticle numerotate, fiecare cu numele, simbolul și povestea ei." />
+  <title>Colecția · LISANDRU DeColecție</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -17,12 +20,16 @@
       --cream: #ebe3d3;
       --ivory: #f5f0e6;
       --gold: #c6a250;
+      --gold-soft: #d8be82;
       --muted: #a69b85;
+      --wine: #a8344f;
       --line: rgba(198,162,80,.22);
     }
     html { scroll-behavior: smooth; }
     body { min-height: 100vh; background: var(--black); color: var(--cream); font: 300 16px/1.7 'Jost', sans-serif; -webkit-font-smoothing: antialiased; }
     body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(74,53,39,.38), transparent 68%); }
+    body.modal-open { overflow: hidden; }
+    [hidden] { display: none !important; }
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
     ::selection { background: var(--gold); color: var(--black); }
@@ -36,72 +43,195 @@
     .back-link svg { width: 16px; height: 16px; }
     main { position: relative; z-index: 1; }
     .collection { padding-block: clamp(4rem,8vw,7rem); }
-    .picker-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
+    .picker-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
     .eyebrow { display: inline-block; position: relative; margin-bottom: 1.2rem; padding-left: 3.4rem; color: var(--gold); font-size: .7rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; }
     .eyebrow::before { content: ""; position: absolute; left: 0; top: 50%; width: 2.6rem; height: 1px; background: var(--gold); }
-    h1, h2 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.1; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.1; }
     h1 { max-width: 11ch; color: var(--ivory); font-size: clamp(2.8rem,7vw,5.2rem); }
-    h1 em, h2 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+    h1 em, h2 em, h3 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 400; }
     .lead { max-width: 57ch; margin-top: 1.2rem; color: var(--muted); font-size: 1.05rem; }
-    .collection-hint { margin-bottom: 1.2rem; color: var(--muted); font-size: .82rem; }
+    .progress { min-width: 220px; padding-left: 2rem; border-left: 1px solid var(--line); }
+    .progress strong { display: block; color: var(--gold); font: 400 2.6rem/1 'Playfair Display', serif; }
+    .progress strong small { color: var(--muted); font-size: 1.1rem; }
+    .progress > span { display: block; margin-top: .4rem; color: var(--muted); font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; }
+    .progress-bar { height: 2px; margin-top: 1rem; background: var(--line); }
+    .progress-bar i { display: block; height: 100%; width: 0; background: var(--gold); box-shadow: 0 0 10px var(--gold); transition: width 1.5s ease; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .collection-hint { color: var(--muted); font-size: .82rem; }
+    .filters { display: flex; gap: .5rem; }
+    .filters button { padding: .45rem .95rem; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: border-color .25s, color .25s; }
+    .filters button[aria-pressed="true"], .filters button:hover { border-color: var(--gold); color: var(--gold); }
+
     .bottle-grid { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .65rem; }
-    .bottle-option { position: relative; min-width: 0; min-height: 116px; padding: .75rem .25rem .6rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); color: var(--cream); cursor: pointer; transition: border-color .25s,background .25s,transform .25s; }
+    .bottle-option { position: relative; min-width: 0; min-height: 124px; padding: .75rem .25rem .6rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); color: var(--cream); cursor: pointer; transition: border-color .25s,background .25s,transform .25s, opacity .3s; }
     .bottle-option:hover,
-    .bottle-option:focus-visible { border-color: var(--gold); background: rgba(198,162,80,.08); transform: translateY(-3px); }
+    .bottle-option:focus-visible { border-color: var(--gold); background: rgba(198,162,80,.08); transform: translateY(-3px); outline: none; }
     .bottle-option:hover .bottle-tooltip,
     .bottle-option:focus-visible .bottle-tooltip { opacity: 1; transform: translate(-50%, calc(-100% - .55rem)); }
-    .mini-bottle { display: block; position: relative; width: 24px; height: 60px; margin: 0 auto .55rem; border: 1px solid rgba(198,162,80,.55); border-radius: 5px 5px 3px 3px; background: linear-gradient(90deg,#0c0b09,#29241b 45%,#0b0a08); }
-    .mini-bottle::before { content: ""; position: absolute; width: 9px; height: 17px; top: -14px; left: 6px; border: 1px solid rgba(198,162,80,.55); border-bottom: 0; background: #15120e; }
-    .mini-bottle::after { content: ""; position: absolute; inset: 23px 3px 8px; border: 1px solid rgba(198,162,80,.55); background: var(--cream); }
+    .bottle-option.revealed { border-color: rgba(198,162,80,.55); background: linear-gradient(180deg, rgba(198,162,80,.12), rgba(28,26,21,.45)); }
+    .bottle-option.hidden-story .cell-img { opacity: .75; }
+    .bottle-option.is-filtered { display: none; }
+    .cell-img { display: block; width: 100%; height: 84px; margin-bottom: .5rem; object-fit: cover; object-position: center 18%; background: #0f0e0b; transition: transform .4s ease, opacity .3s; }
+    .bottle-option:hover .cell-img, .bottle-option:focus-visible .cell-img { transform: scale(1.06); opacity: 1; }
+    .bottle-option { overflow: visible; }
+    .cell-img-wrap { display: block; overflow: hidden; margin: -.25rem 0 .5rem; border: 1px solid rgba(198,162,80,.18); }
+    .cell-img-wrap .cell-img { margin: 0; }
     .bottle-number { display: block; font: 400 .86rem 'Playfair Display', serif; letter-spacing: .08em; }
-    .bottle-state { display: block; min-height: 13px; margin-top: .2rem; color: var(--gold); font-size: .48rem; letter-spacing: .12em; text-transform: uppercase; }
-    .bottle-tooltip { position: absolute; left: 50%; top: 0; z-index: 6; width: 270px; padding: .8rem .9rem .9rem; border: 1px solid rgba(198,162,80,.42); background: rgba(14,13,12,.96); color: var(--cream); text-align: left; opacity: 0; pointer-events: none; transform: translate(-50%, calc(-100% - .25rem)); transition: opacity .2s, transform .2s; }
+    .bottle-state { display: block; min-height: 13px; margin-top: .2rem; overflow: hidden; color: var(--gold); font-size: .5rem; letter-spacing: .1em; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap; }
+    .bottle-option.hidden-story .bottle-state { color: var(--muted); }
+    .bottle-likes { position: absolute; top: .3rem; right: .35rem; z-index: 2; padding: 0 .25rem; background: rgba(14,13,12,.7); color: var(--muted); font-size: .58rem; }
+    .bottle-likes.liked { color: var(--wine); }
+    .bottle-tooltip { position: absolute; left: 50%; top: 0; z-index: 6; width: 250px; padding: .8rem .9rem .9rem; border: 1px solid rgba(198,162,80,.42); background: rgba(14,13,12,.96); color: var(--cream); text-align: left; opacity: 0; pointer-events: none; transform: translate(-50%, calc(-100% - .25rem)); transition: opacity .2s, transform .2s; }
     .bottle-tooltip::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; border-right: 1px solid rgba(198,162,80,.42); border-bottom: 1px solid rgba(198,162,80,.42); background: rgba(14,13,12,.96); transform: translateX(-50%) rotate(45deg); }
     .bottle-tooltip strong { display: block; margin-bottom: .3rem; color: var(--ivory); font: 400 .95rem/1.2 'Playfair Display', serif; letter-spacing: .08em; }
-    .bottle-tooltip img { display: block; width: 100%; height: 176px; margin-bottom: .6rem; border: 1px solid rgba(198,162,80,.38); background: #0f0e0b; object-fit: contain; object-position: center; transition: transform .35s ease; }
-    .bottle-option:hover .bottle-tooltip img,
-    .bottle-option:focus-visible .bottle-tooltip img { transform: scale(1.12); }
+    .bottle-tooltip img { display: block; width: 100%; height: 160px; margin-bottom: .6rem; border: 1px solid rgba(198,162,80,.38); background: #0f0e0b; object-fit: cover; object-position: top; }
     .bottle-tooltip small { display: block; color: var(--muted); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
-    .bottle-tooltip em { display: block; margin-top: .25rem; color: var(--gold); font: italic 400 .82rem/1.35 'Cormorant Garamond', serif; letter-spacing: .02em; }
-    .bottle-modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 1rem; background: rgba(9,8,7,.74); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .bottle-tooltip em { display: block; margin-top: .25rem; color: var(--gold); font: italic 400 .9rem/1.35 'Cormorant Garamond', serif; letter-spacing: .02em; }
+
+    /* Carusel spațial */
+    .showcase { position: relative; margin: 0 0 clamp(3.5rem,7vw,5.5rem); padding: clamp(1.5rem,3vw,2.2rem) 0 1.4rem; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(ellipse 80% 70% at 50% 35%, rgba(120,84,48,.32), transparent 70%), linear-gradient(180deg, #1f1a13 0%, #12100c 100%); isolation: isolate; }
+    .showcase-bg { position: absolute; inset: -10%; z-index: -1; background-position: center; background-size: cover; filter: blur(60px) saturate(1.2); opacity: .32; transition: background-image .6s ease; }
+    .showcase::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; z-index: -1; background: linear-gradient(to top, rgba(14,13,12,.85), transparent); }
+    .showcase-top { display: flex; justify-content: center; margin-bottom: 1.2rem; }
+    .glass-pill { display: inline-flex; align-items: center; gap: .7rem; padding: .45rem .55rem .45rem 1.1rem; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(40,34,26,.45); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+    .showcase-top .glass-pill { color: var(--cream); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+    .showcase-top .glass-pill b { color: var(--gold); font-weight: 500; }
+    .round-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.06); color: var(--ivory); cursor: pointer; transition: background .25s, border-color .25s, color .25s, transform .2s; }
+    .round-btn:hover, .round-btn:focus-visible { background: rgba(198,162,80,.2); border-color: var(--gold); color: var(--gold); outline: none; }
+    .round-btn:active { transform: scale(.94); }
+    .round-btn svg { width: 16px; height: 16px; }
+    .round-btn.liked { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+
+    .stage { position: relative; height: clamp(420px, 56vw, 540px); perspective: 1500px; perspective-origin: 50% 45%; touch-action: pan-y; user-select: none; }
+    .c-card { position: absolute; left: 50%; top: 0; width: clamp(250px, 30vw, 360px); height: 100%; margin-left: calc(clamp(250px, 30vw, 360px) / -2); overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 26px; background: #0f0e0b; box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12); cursor: pointer; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.75,.25,1), opacity .6s ease, filter .6s ease; will-change: transform; }
+    .c-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; pointer-events: none; transition: transform 1.2s ease; }
+    .c-card.active img { transform: scale(1.04); }
+    .c-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,9,8,.92) 0%, rgba(10,9,8,.25) 42%, transparent 62%); pointer-events: none; }
+    .c-card:not(.active) { filter: brightness(.72) saturate(.9); }
+    .c-card:not(.active):hover { filter: brightness(.9); }
+    .c-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .c-chip { position: absolute; top: 14px; left: 50%; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .85rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(30,26,20,.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ivory); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .c-chip svg { width: 12px; height: 12px; }
+    .c-num { position: absolute; top: 14px; right: 14px; z-index: 2; padding: .3rem .6rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(30,26,20,.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--gold); font: 400 .66rem 'Playfair Display', serif; letter-spacing: .12em; }
+    .c-card.active .c-chip { opacity: 1; }
+    .c-glass { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; padding: 1rem 1.1rem 1.05rem; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(28,24,18,.42); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+    .c-glass h3 { color: var(--ivory); font-size: 1.45rem; }
+    .c-glass p { display: -webkit-box; margin-top: .45rem; overflow: hidden; color: rgba(245,240,230,.82); font-size: .82rem; line-height: 1.55; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+    .c-glass .c-loc { display: flex; align-items: center; gap: .4rem; margin-top: .7rem; color: var(--muted); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+    .c-glass .c-loc svg { width: 12px; height: 12px; color: var(--gold); }
+    .c-card:not(.active) .c-glass p, .c-card:not(.active) .c-glass .c-loc { display: none; }
+    .c-card:not(.active) .c-glass { padding: .7rem .9rem; }
+    .c-card:not(.active) .c-glass h3 { font-size: 1.1rem; }
+    .c-card .c-sub { display: block; margin-top: .15rem; color: var(--muted); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+    .c-card.active .c-sub { display: none; }
+
+    .showcase-tools { position: absolute; left: clamp(.8rem,2.5vw,1.6rem); top: 50%; z-index: 5; display: flex; flex-direction: column; gap: .55rem; padding: .5rem; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(40,34,26,.45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transform: translateY(-50%); }
+    .tools-toast { position: absolute; left: calc(100% + .6rem); top: 50%; padding: .35rem .7rem; border-radius: 999px; background: rgba(14,13,12,.85); color: var(--gold); font-size: .66rem; white-space: nowrap; opacity: 0; transform: translateY(-50%); transition: opacity .3s; pointer-events: none; }
+    .tools-toast.show { opacity: 1; }
+
+    .controller { display: flex; flex-direction: column; align-items: center; gap: .8rem; margin-top: 1.4rem; }
+    .controller .glass-pill { gap: 1rem; padding: .45rem; min-width: min(420px, 90%); justify-content: space-between; }
+    .ctrl-info { display: flex; align-items: center; gap: .85rem; min-width: 0; flex: 1; cursor: pointer; border: 0; background: none; color: inherit; text-align: left; }
+    .ctrl-info img { width: 48px; height: 48px; flex-shrink: 0; border: 1px solid rgba(198,162,80,.45); border-radius: 50%; object-fit: cover; object-position: center 20%; }
+    .ctrl-info strong { display: block; overflow: hidden; color: var(--ivory); font: 400 .98rem/1.2 'Playfair Display', serif; text-overflow: ellipsis; white-space: nowrap; }
+    .ctrl-info small { display: block; color: var(--muted); font-size: .68rem; }
+    .dots { display: flex; gap: .45rem; }
+    .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(235,227,211,.3); cursor: pointer; transition: width .35s, background .35s; }
+    .dots button[aria-current="true"] { width: 22px; background: var(--gold); }
+    @media (prefers-reduced-motion: reduce) { .c-card img { transition: none; } }
+
+    /* Modal */
+    .bottle-modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 1rem; background: rgba(9,8,7,.8); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s; }
     .bottle-modal.is-open { opacity: 1; pointer-events: auto; }
-    .bottle-modal-card { position: relative; width: min(900px, 96vw); max-height: calc(100vh - 2rem); overflow: auto; padding: 1.5rem; border: 1px solid rgba(198,162,80,.38); background: linear-gradient(160deg, #1d1a15 0%, #11100d 100%); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-    .bottle-modal-close { position: absolute; top: .7rem; right: .7rem; width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 1rem; cursor: pointer; }
-    .bottle-modal-grid { display: grid; grid-template-columns: minmax(320px, 380px) 1fr; gap: 1.5rem; align-items: center; }
-    .bottle-modal-grid img { width: 100%; height: min(62vh, 520px); border: 1px solid rgba(198,162,80,.38); background: #0f0e0b; object-fit: contain; object-position: center; }
-    .bottle-modal-copy h3 { color: var(--ivory); font: 400 1.7rem/1.15 'Playfair Display', serif; }
-    .bottle-modal-copy p { margin-top: .45rem; color: var(--muted); }
-    .bottle-modal-copy p strong { color: var(--gold); font-weight: 500; }
-    .bottle-modal-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
-    .appreciation { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem,7vw,6rem); margin-top: clamp(5rem,10vw,8rem); padding-top: clamp(4rem,8vw,6rem); border-top: 1px solid var(--line); }
-    .appreciation h2 { color: var(--ivory); font: 400 clamp(2.1rem,5vw,3.5rem)/1.1 'Playfair Display', serif; }
-    .appreciation h2 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; }
-    .appreciation-note { max-width: 42ch; margin-top: 1.2rem; color: var(--muted); }
-    .selected-bottle { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--line); color: var(--gold); }
-    .appreciation-form { display: grid; gap: 1rem; }
-    .field label { display: block; margin-bottom: .35rem; color: var(--cream); font-size: .76rem; }
-    .field input, .field textarea { width: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); outline: 0; background: transparent; color: var(--cream); }
+    .bottle-modal-card { position: relative; width: min(1000px, 96vw); max-height: calc(100vh - 2rem); overflow: auto; padding: clamp(1rem,3vw,1.8rem); border: 1px solid rgba(198,162,80,.38); background: linear-gradient(160deg, #1d1a15 0%, #11100d 100%); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .bottle-modal-close { position: absolute; top: .7rem; right: .7rem; z-index: 2; width: 38px; height: 38px; border: 1px solid var(--line); background: rgba(14,13,12,.8); color: var(--muted); font-size: 1rem; cursor: pointer; }
+    .bottle-modal-close:hover { color: var(--gold); border-color: var(--gold); }
+    .modal-nav { display: flex; gap: .5rem; margin-top: 1.4rem; }
+    .modal-nav button { flex: 1; padding: .55rem; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+    .modal-nav button:hover { border-color: var(--gold); color: var(--gold); }
+    .bottle-modal-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.2rem,3vw,2rem); align-items: start; }
+    .modal-visual { position: relative; }
+    .modal-visual img { display: block; width: 100%; max-height: 72vh; border: 1px solid rgba(198,162,80,.38); background: #0f0e0b; object-fit: contain; cursor: zoom-in; }
+    .modal-visual .zoom-link { display: inline-block; margin-top: .5rem; color: var(--muted); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+    .modal-visual .zoom-link:hover { color: var(--gold); }
+    .mystery-visual { position: relative; display: grid; place-items: center; aspect-ratio: 3/4; overflow: hidden; border: 1px dashed rgba(198,162,80,.45); background: #0f0e0b; }
+    .modal-visual .mystery-visual img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; object-fit: cover; object-position: center 20%; cursor: default; }
+    .mystery-visual span { position: relative; color: var(--gold); font: italic 400 6rem 'Cormorant Garamond', serif; text-shadow: 0 0 30px rgba(198,162,80,.5); animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+    .bottle-modal-copy .num { color: var(--gold); font: 400 .8rem 'Playfair Display', serif; letter-spacing: .22em; }
+    .bottle-modal-copy h3 { margin-top: .3rem; color: var(--ivory); font-size: clamp(1.9rem,4vw,2.6rem); }
+    .bottle-modal-copy .meta { margin-top: .3rem; color: var(--muted); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+    .bottle-modal-copy .story { margin-top: 1.2rem; color: var(--cream); font: italic 400 1.3rem/1.5 'Cormorant Garamond', serif; }
+    .bottle-modal-copy .symbol { margin-top: 1rem; padding: .8rem 1rem; border-left: 2px solid var(--gold); background: rgba(198,162,80,.07); color: var(--muted); font-size: .86rem; }
+    .bottle-modal-copy .symbol strong { color: var(--gold); font-weight: 500; }
+
+    .like-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .like-btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 50px; padding: .8rem 1.4rem; border: 1px solid var(--wine); background: transparent; color: var(--ivory); font-size: .74rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .25s, transform .2s; }
+    .like-btn:hover { background: rgba(168,52,79,.18); }
+    .like-btn svg { width: 18px; height: 18px; color: var(--wine); transition: transform .3s; }
+    .like-btn.liked { background: var(--wine); border-color: var(--wine); cursor: default; }
+    .like-btn.liked svg { color: var(--ivory); }
+    .like-btn.pop svg { animation: pop .5s ease; }
+    @keyframes pop { 30% { transform: scale(1.5); } 60% { transform: scale(.9); } }
+    .like-count { color: var(--muted); font-size: .8rem; }
+
+    .story-request { margin-top: 1.4rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+    .story-request > p { color: var(--cream); font-size: .92rem; }
+    .story-request > p em { color: var(--gold); font: italic 400 1.1rem 'Cormorant Garamond', serif; }
+    .story-request form { display: grid; gap: .8rem; margin-top: 1rem; }
+    .story-request .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .field label { display: block; margin-bottom: .3rem; color: var(--cream); font-size: .72rem; }
+    .field input, .field textarea { width: 100%; padding: .8rem .95rem; border: 1px solid var(--line); outline: 0; background: rgba(14,13,12,.5); color: var(--cream); }
     .field input:focus, .field textarea:focus { border-color: var(--gold); }
-    .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
-    .field textarea { min-height: 110px; resize: vertical; }
-    .consent-field { display: flex; align-items: flex-start; gap: .7rem; color: var(--muted); font-size: .76rem; }
-    .consent-field input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .25rem; accent-color: var(--gold); }
-    .btn.btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
-    .btn.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 1rem 2rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
-    .appreciation-feedback { min-height: 1.4em; margin-top: 1rem; color: var(--gold); font-size: .8rem; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .consent-field { display: flex; align-items: flex-start; gap: .6rem; color: var(--muted); font-size: .72rem; }
+    .consent-field input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .2rem; accent-color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .9rem 1.6rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .25s; }
+    .btn:hover { background: var(--gold-soft); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .feedback { min-height: 1.3em; color: var(--gold); font-size: .8rem; }
+    .thanks { padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: rgba(198,162,80,.07); color: var(--cream); }
+    .thanks strong { display: block; color: var(--gold); font: italic 400 1.35rem 'Cormorant Garamond', serif; }
+
+    /* Cum funcționează */
+    .how { margin-top: clamp(5rem,10vw,8rem); padding-top: clamp(4rem,8vw,6rem); border-top: 1px solid var(--line); }
+    .how h2 { color: var(--ivory); font-size: clamp(2.1rem,5vw,3.4rem); }
+    .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.5rem; }
+    .how-step { padding: 1.8rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); }
+    .how-step span { color: var(--gold); font: 400 1.2rem 'Playfair Display', serif; }
+    .how-step h3 { margin-top: 1.2rem; color: var(--ivory); font-size: 1.4rem; }
+    .how-step p { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+    .how-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 2.5rem; }
+    .how-cta p { flex: 1; min-width: 260px; color: var(--muted); font: italic 400 1.4rem/1.4 'Cormorant Garamond', serif; }
+    .btn.ghost { background: transparent; color: var(--gold); }
+    .btn.ghost:hover { background: rgba(198,162,80,.1); }
+
     footer { position: relative; z-index: 1; padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .72rem; }
-    .site-purpose { margin-top: .55rem; }
-    @media (max-width: 900px) { .bottle-grid { grid-template-columns: repeat(5,minmax(0,1fr)); } .appreciation { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .bottle-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      .bottle-modal-grid, .how-grid { grid-template-columns: 1fr; }
+      .modal-visual img { max-height: 46vh; }
+      .mystery-visual { aspect-ratio: auto; height: 300px; }
+    }
     @media (max-width: 600px) {
       .site-header { min-height: 76px; } .brand { font-size: .95rem; } .brand svg { display: none; } .back-link span { display: none; }
       .picker-head { align-items: stretch; flex-direction: column; }
+      .progress { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
       .bottle-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; }
-      .bottle-option { min-height: 108px; }
-      .bottle-modal-grid { grid-template-columns: 1fr; }
-      .bottle-modal-grid img { height: 220px; }
-      .bottle-modal-copy h3 { font-size: 1.35rem; }
+      .bottle-option { min-height: 112px; }
       .bottle-tooltip { display: none; }
+      .story-request .row { grid-template-columns: 1fr; }
+      .cell-img { height: 72px; }
+      .showcase { border-radius: 20px; }
+      .showcase-tools { top: auto; bottom: 6.6rem; left: 50%; flex-direction: row; transform: translateX(-50%); }
+      .tools-toast { left: 50%; top: auto; bottom: calc(100% + .5rem); transform: translateX(-50%); }
+      .stage { height: 430px; margin-bottom: 3.6rem; }
+      .c-card { width: 240px; margin-left: -120px; height: 400px; }
+      .c-chip { left: 14px; padding: .45rem; transform: none; }
+      .c-chip-text { display: none; }
+      .controller .glass-pill { min-width: 0; width: 92%; }
     }
   </style>
 </head>
@@ -119,49 +249,76 @@
       <div class="container">
         <div class="picker-head">
           <div>
-            <span class="eyebrow">Lot 01 · <span id="collectionTotalLabel">0</span> exemplare</span>
+            <span class="eyebrow">Lot 01 · <span data-total-bottles>100</span> de exemplare</span>
             <h1>Explorează <em>colecția.</em></h1>
-            <p class="lead">Fiecare exemplar poartă propriul număr. Explorează sticlele și trimite o apreciere pentru cea care îți place.</p>
+            <p class="lead">Fiecare sticlă are un număr, un nume și un simbol. Atinge una ca să-i descoperi povestea. Cele încă nedezvăluite ascund o poveste care se scrie chiar acum.</p>
+          </div>
+          <div class="progress" aria-live="polite">
+            <strong><span id="revealedCount">0</span><small> / <span data-total-bottles>100</span></small></strong>
+            <span>povești dezvăluite</span>
+            <div class="progress-bar"><i id="revealedBar"></i></div>
           </div>
         </div>
 
-        <p class="collection-hint">Atinge sau selectează o sticlă pentru a o explora.</p>
+        <section class="showcase" id="showcase" aria-roledescription="carusel" aria-label="Sticlele dezvăluite">
+          <div class="showcase-bg" id="showcaseBg" aria-hidden="true"></div>
+          <div class="showcase-top">
+            <span class="glass-pill">Lot 01 · <b id="showcaseCounter">1 / 8</b></span>
+          </div>
+          <div class="showcase-tools" role="toolbar" aria-label="Acțiuni pentru sticla din centru">
+            <button class="round-btn" type="button" id="toolLink" aria-label="Copiază linkul sticlei">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1 1M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button class="round-btn" type="button" id="toolLike" aria-label="Îmi place această sticlă">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0"/></svg>
+            </button>
+            <button class="round-btn" type="button" id="toolInfo" aria-label="Deschide povestea sticlei">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <span class="tools-toast" id="toolsToast" role="status" aria-live="polite"></span>
+          </div>
+          <div class="stage" id="carouselStage"></div>
+          <div class="controller">
+            <div class="glass-pill">
+              <button class="round-btn" type="button" id="carPrev" aria-label="Sticla anterioară">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+              <button class="ctrl-info" type="button" id="ctrlInfo">
+                <img id="ctrlThumb" alt="" />
+                <span><strong id="ctrlTitle"></strong><small id="ctrlSub"></small></span>
+              </button>
+              <button class="round-btn" type="button" id="carNext" aria-label="Sticla următoare">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="dots" id="carDots" role="tablist" aria-label="Alege sticla"></div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <p class="collection-hint">Atinge sau selectează o sticlă pentru a o explora.</p>
+          <div class="filters" role="group" aria-label="Filtrează sticlele">
+            <button type="button" data-filter="all" aria-pressed="true">Toate</button>
+            <button type="button" data-filter="revealed" aria-pressed="false">Dezvăluite</button>
+            <button type="button" data-filter="liked" aria-pressed="false">♥ Preferatele mele</button>
+          </div>
+        </div>
 
         <div class="bottle-grid" id="bottleGrid" aria-label="Colecția de sticle"></div>
 
-        <section class="appreciation" id="apreciere">
-          <div>
-            <span class="eyebrow">Apreciere</span>
-            <h2>Spune-ne ce sticlă <em>ți-a plăcut.</em></h2>
-            <p class="appreciation-note">Aprecierea ta este doar un mesaj despre colecție. Nu reprezintă o rezervare, o comandă sau o intenție de cumpărare.</p>
-            <p class="selected-bottle" id="selectedBottleLabel" aria-live="polite">Selectează mai întâi o sticlă din colecție.</p>
+        <section class="how">
+          <span class="eyebrow">Cum funcționează</span>
+          <h2>Alege-ți sticla <em>preferată.</em></h2>
+          <div class="how-grid">
+            <article class="how-step"><span>01</span><h3>Descoperă</h3><p>Răsfoiește colecția și deschide sticlele care îți atrag atenția. Fiecare are numele și simbolul ei.</p></article>
+            <article class="how-step"><span>02</span><h3>Apasă ♥</h3><p>Spune-ne ce sticlă ți-a plăcut. Aprecierea e anonimă și se adaugă la inimile celorlalți vizitatori.</p></article>
+            <article class="how-step"><span>03</span><h3>Primește povestea</h3><p>Dacă vrei, lasă-ne numele și emailul. Îți trimitem în privat povestea completă și detaliile sticlei.</p></article>
           </div>
-          <form class="appreciation-form" id="appreciationForm" aria-label="Formular de apreciere a colecției">
-            <div class="field">
-              <label for="appreciationName">Nume și prenume *</label>
-              <input id="appreciationName" name="name" type="text" maxlength="120" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="appreciationEmail">Adresă de email *</label>
-              <input id="appreciationEmail" name="email" type="email" maxlength="160" autocomplete="email" required />
-            </div>
-            <div class="field">
-              <label for="appreciationPhone">Telefon (opțional)</label>
-              <input id="appreciationPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" />
-            </div>
-            <div class="field">
-              <label for="appreciationMessage">Mesaj (opțional)</label>
-              <textarea id="appreciationMessage" name="message" maxlength="1500" placeholder="Ce ți-a atras atenția la această sticlă?"></textarea>
-            </div>
-            <input type="hidden" id="selectedBottleInput" name="bottle" />
-            <label class="consent-field" for="appreciationConsent">
-              <input id="appreciationConsent" name="consent" type="checkbox" required />
-              <span>Sunt de acord ca datele completate să fie trimise către LISANDRU pentru înregistrarea aprecierii.</span>
-            </label>
-            <p class="privacy-note">Datele sunt trimise în baza de date a site-ului doar pentru înregistrarea aprecierii. Formularul nu transmite o comandă sau o rezervare și nu înscrie datele la comunicări comerciale.</p>
-            <button class="btn" type="submit">Trimite aprecierea</button>
-            <p class="appreciation-feedback" id="appreciationFeedback" role="status" aria-live="polite"></p>
-          </form>
+          <div class="how-cta">
+            <p>Povestea continuă în vie, acolo unde crește fiecare sticlă.</p>
+            <a href="via-familiei.html" class="btn">Adoptă o viță</a>
+            <a href="galerie.html" class="btn ghost">Vezi galeria</a>
+          </div>
         </section>
       </div>
     </section>
@@ -169,171 +326,469 @@
 
   <div class="bottle-modal" id="bottleModal" aria-hidden="true">
     <div class="bottle-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalBottleTitle">
-      <button class="bottle-modal-close" id="modalCloseTop" type="button" aria-label="Închide detaliile">✕</button>
+      <button class="bottle-modal-close" id="modalClose" type="button" aria-label="Închide">✕</button>
       <div class="bottle-modal-grid">
-        <img id="modalBottleImage" src="./no01100.png" alt="Preview sticla selectata" loading="lazy" decoding="async" />
+        <div class="modal-visual" id="modalVisual"></div>
         <div class="bottle-modal-copy">
-          <h3 id="modalBottleTitle">Sticla 000</h3>
-          <p id="modalBottleMeta">Lot 01 · 750 ml</p>
-          <p id="modalBottleProfile"><strong>Profil:</strong> Vanilie, stejar fin, final catifelat</p>
-          <p id="modalBottleHint">Poți selecta această sticlă și apoi trimite o apreciere prin formular.</p>
-          <div class="bottle-modal-actions">
-            <button class="btn" id="modalAppreciateBottle" type="button">Apreciez această sticlă</button>
-            <button class="btn btn-ghost" id="modalCloseBottom" type="button">Închide</button>
+          <span class="num" id="modalBottleNum">001 / 100</span>
+          <h3 id="modalBottleTitle">Sticla</h3>
+          <p class="meta" id="modalBottleMeta">Lot 01 · 750 ml · Izvor, Dolj</p>
+          <p class="story" id="modalBottleStory"></p>
+          <p class="symbol" id="modalBottleSymbol"></p>
+
+          <div class="like-row">
+            <button class="like-btn" id="likeBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              <span id="likeLabel">Îmi place</span>
+            </button>
+            <span class="like-count" id="likeCount"></span>
+          </div>
+
+          <div class="story-request" id="storyRequest">
+            <p id="storyRequestIntro"></p>
+            <form id="storyForm" novalidate>
+              <div class="row">
+                <div class="field">
+                  <label for="reqName">Nume *</label>
+                  <input id="reqName" name="name" type="text" maxlength="120" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="reqEmail">Email *</label>
+                  <input id="reqEmail" name="email" type="email" maxlength="160" autocomplete="email" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="reqMessage">Un gând despre sticlă (opțional)</label>
+                <textarea id="reqMessage" name="message" maxlength="1500" placeholder="Ce ți-a atras atenția?"></textarea>
+              </div>
+              <label class="consent-field" for="reqConsent">
+                <input id="reqConsent" name="consent" type="checkbox" required />
+                <span>Sunt de acord ca LISANDRU să-mi scrie pe email cu povestea acestei sticle. Datele nu sunt folosite în alt scop și pot cere oricând ștergerea lor.</span>
+              </label>
+              <div><button class="btn" type="submit">Trimite-mi povestea</button></div>
+              <p class="feedback" id="storyFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="modal-nav">
+            <button type="button" id="prevBottle">← Anterioara</button>
+            <button type="button" id="nextBottle">Următoarea →</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="site-purpose">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
+  <footer>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</footer>
 
-  <script src="harvest-config.js"></script>
+  <script src="bottles.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const { totalBottles } = window.harvestConfig;
-    const SUPABASE_URL = 'https://lblfiwlartqjkpkjquqb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_yFf5skpAQs31kDaiq4ya0g_hRgeu0Bs';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const bottleGrid = document.getElementById('bottleGrid');
-    const bottleModal = document.getElementById('bottleModal');
-    const modalBottleImage = document.getElementById('modalBottleImage');
-    const modalBottleTitle = document.getElementById('modalBottleTitle');
-    const modalBottleMeta = document.getElementById('modalBottleMeta');
-    const modalBottleProfile = document.getElementById('modalBottleProfile');
-    const modalBottleHint = document.getElementById('modalBottleHint');
-    const modalAppreciateBottle = document.getElementById('modalAppreciateBottle');
-    const selectedBottleInput = document.getElementById('selectedBottleInput');
-    const selectedBottleLabel = document.getElementById('selectedBottleLabel');
-    const appreciationFeedback = document.getElementById('appreciationFeedback');
-    const modalCloseTop = document.getElementById('modalCloseTop');
-    const modalCloseBottom = document.getElementById('modalCloseBottom');
-    let previewBottle = null;
-    let selectedBottle = null;
-    const formatBottleNumber = number => String(number).padStart(3, '0');
-    document.getElementById('collectionTotalLabel').textContent = totalBottles;
-    bottleGrid.setAttribute('aria-label', `Colecția de ${totalBottles} de sticle`);
+    const { totalBottles, supabase: supabaseConfig } = window.siteConfig;
+    const stories = window.bottleStories;
+    const mysteryImage = window.bottleMysteryImage;
+    const db = window.supabase ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.key) : null;
+    const LIKES_KEY = 'lisandru-sticle-apreciate';
+    const REQUESTS_KEY = 'lisandru-povesti-cerute';
+    const pad = n => String(n).padStart(3, '0');
+    const $ = id => document.getElementById(id);
 
-    function getBottleImageSrc(number) {
-      if (number > 7) return './poza.webp';
-      return `./no${String(number).padStart(2, '0')}100.png`;
-    }
+    const readSet = key => { try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); } };
+    const writeSet = (key, set) => { try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) { /* stocare indisponibilă */ } };
+    const liked = readSet(LIKES_KEY);
+    const requested = readSet(REQUESTS_KEY);
+    const likeCounts = new Map();
+    let currentBottle = null;
+    let activeFilter = 'all';
 
-    function getBottleProfile(number) {
-      if (number <= 25) return '001-025 · Vanilie, stejar fin, final catifelat';
-      if (number <= 50) return '026-050 · Fructe uscate, cacao, condimente calde';
-      if (number <= 75) return '051-075 · Miere, iasomie, piper alb, note florale';
-      return '076-100 · Pruna coapta, nucsoara, final prelung';
-    }
+    document.querySelectorAll('[data-total-bottles]').forEach(el => { el.textContent = totalBottles; });
+    const revealedNumbers = Object.keys(stories).map(Number).filter(n => n <= totalBottles);
+    $('revealedCount').textContent = revealedNumbers.length;
+    requestAnimationFrame(() => { $('revealedBar').style.width = `${(revealedNumbers.length / totalBottles) * 100}%`; });
 
-    function updateBottleModal(number) {
-      const formattedNumber = formatBottleNumber(number);
-      modalBottleImage.src = getBottleImageSrc(number);
-      modalBottleImage.alt = number > 7
-        ? `Sticlă LISANDRU, imagine de prezentare pentru exemplarul ${formattedNumber}`
-        : `Sticlă LISANDRU ${formattedNumber}`;
-      modalBottleTitle.textContent = `Sticla ${formattedNumber}`;
-      modalBottleMeta.textContent = 'Lot 01 · 750 ml';
-      modalBottleProfile.innerHTML = `<strong>Profil:</strong> ${getBottleProfile(number)}`;
-      modalBottleHint.textContent = 'Selectează această sticlă pentru a completa formularul de apreciere. Aceasta nu este o rezervare.';
-    }
-
-    function openBottleModal(number) {
-      previewBottle = number;
-      updateBottleModal(number);
-      bottleModal.classList.add('is-open');
-      bottleModal.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeBottleModal() {
-      previewBottle = null;
-      bottleModal.classList.remove('is-open');
-      bottleModal.setAttribute('aria-hidden', 'true');
+    function likeText(number) {
+      const count = likeCounts.get(number) || 0;
+      if (!count) return '';
+      if (count === 1) return '1 inimă';
+      const rest = count % 100;
+      return count >= 20 && (rest === 0 || rest >= 20) ? `${count} de inimi` : `${count} inimi`;
     }
 
     function renderBottles() {
-      bottleGrid.innerHTML = '';
+      const grid = $('bottleGrid');
+      grid.innerHTML = '';
       for (let number = 1; number <= totalBottles; number += 1) {
+        const story = stories[number];
         const option = document.createElement('button');
         option.type = 'button';
-        option.className = 'bottle-option';
+        option.className = `bottle-option ${story ? 'revealed' : 'hidden-story'}`;
         option.dataset.number = number;
-        option.setAttribute('aria-label', `Explorează sticla ${formatBottleNumber(number)}`);
-        option.innerHTML = `<span class="mini-bottle" aria-hidden="true"></span><span class="bottle-number">${formatBottleNumber(number)}</span><span class="bottle-state">Explorează</span><span class="bottle-tooltip" aria-hidden="true"><img src="${getBottleImageSrc(number)}" alt="" loading="lazy" decoding="async"><strong>Sticla ${formatBottleNumber(number)}</strong><small>Lot 01 · 750 ml</small><em>${getBottleProfile(number)}</em></span>`;
+        option.setAttribute('aria-label', story ? `Sticla ${pad(number)}, ${story.title}` : `Sticla ${pad(number)}, poveste nedezvăluită`);
+        option.innerHTML = `<span class="bottle-likes"></span><span class="cell-img-wrap" aria-hidden="true"><img class="cell-img" src="${story ? (story.thumb || story.image) : mysteryImage}" alt="" loading="lazy" decoding="async"></span><span class="bottle-number">${pad(number)}</span><span class="bottle-state"></span><span class="bottle-tooltip" aria-hidden="true"></span>`;
+        option.querySelector('.bottle-state').textContent = story ? story.title : 'În curând';
+        const tooltip = option.querySelector('.bottle-tooltip');
+        if (story) {
+          tooltip.innerHTML = `<img src="${story.thumb || story.image}" alt="" loading="lazy" decoding="async"><strong></strong><small>Lot 01 · 750 ml</small><em></em>`;
+          tooltip.querySelector('em').textContent = story.symbol;
+        } else {
+          tooltip.innerHTML = `<img src="${mysteryImage}" alt="" loading="lazy" decoding="async"><strong></strong><small>Lot 01 · 750 ml</small><em>Povestea acestei sticle nu a fost încă dezvăluită.</em>`;
+        }
+        tooltip.querySelector('strong').textContent = story ? `${pad(number)} · ${story.title}` : `Sticla ${pad(number)}`;
         option.addEventListener('click', () => openBottleModal(number));
-        bottleGrid.appendChild(option);
+        grid.appendChild(option);
       }
+      updateGridLikes();
+      applyFilter();
     }
 
-    function selectBottleForAppreciation() {
-      if (!previewBottle) return;
-      selectedBottle = previewBottle;
-      selectedBottleInput.value = String(selectedBottle);
-      selectedBottleLabel.textContent = `Sticla nr. ${formatBottleNumber(selectedBottle)} · Lot 01`;
-      appreciationFeedback.textContent = '';
-      closeBottleModal();
-      document.getElementById('apreciere').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('appreciationName').focus({ preventScroll: true });
+    function updateGridLikes() {
+      document.querySelectorAll('.bottle-option').forEach(option => {
+        const number = Number(option.dataset.number);
+        const badge = option.querySelector('.bottle-likes');
+        const count = likeCounts.get(number) || 0;
+        const isLiked = liked.has(number);
+        badge.textContent = count ? `♥ ${count}` : (isLiked ? '♥' : '');
+        badge.classList.toggle('liked', isLiked);
+      });
     }
 
-    modalAppreciateBottle.addEventListener('click', selectBottleForAppreciation);
-    modalCloseTop.addEventListener('click', closeBottleModal);
-    modalCloseBottom.addEventListener('click', closeBottleModal);
-    bottleModal.addEventListener('click', event => {
-      if (event.target === bottleModal) closeBottleModal();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && bottleModal.classList.contains('is-open')) closeBottleModal();
+    function applyFilter() {
+      document.querySelectorAll('.bottle-option').forEach(option => {
+        const number = Number(option.dataset.number);
+        const show = activeFilter === 'all'
+          || (activeFilter === 'revealed' && stories[number])
+          || (activeFilter === 'liked' && liked.has(number));
+        option.classList.toggle('is-filtered', !show);
+      });
+    }
+
+    document.querySelectorAll('.filters button').forEach(button => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        applyFilter();
+      });
     });
 
-    document.getElementById('appreciationForm').addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!selectedBottle) {
-        appreciationFeedback.textContent = 'Selectează mai întâi sticla pentru care dorești să lași o apreciere.';
-        bottleGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function updateLikeUi() {
+      const isLiked = liked.has(currentBottle);
+      $('likeBtn').classList.toggle('liked', isLiked);
+      $('likeBtn').setAttribute('aria-pressed', String(isLiked));
+      $('likeLabel').textContent = isLiked ? 'Îți place' : 'Îmi place';
+      $('likeCount').textContent = likeText(currentBottle);
+    }
+
+    function updateStoryRequest() {
+      const story = stories[currentBottle];
+      const request = $('storyRequest');
+      const form = $('storyForm');
+      request.querySelector('.thanks')?.remove();
+      if (requested.has(currentBottle)) {
+        form.hidden = true;
+        $('storyRequestIntro').hidden = true;
+        const thanks = document.createElement('div');
+        thanks.className = 'thanks';
+        thanks.innerHTML = '<strong>Povestea e pe drum.</strong>Ți-o trimitem pe email cât de curând.';
+        request.appendChild(thanks);
         return;
       }
+      form.hidden = false;
+      $('storyRequestIntro').hidden = false;
+      $('storyFeedback').textContent = '';
+      $('storyRequestIntro').innerHTML = story
+        ? '<em>Vrei mai mult?</em> Lasă-ne numele și emailul și îți trimitem, în privat, povestea completă și detaliile acestei sticle.'
+        : '<em>Ești curios?</em> Lasă-ne numele și emailul și vei fi printre primii care află povestea acestei sticle, când o dezvăluim.';
+    }
 
+    function openBottleModal(number) {
+      currentBottle = number;
+      const story = stories[number];
+      const visual = $('modalVisual');
+      if (story) {
+        visual.innerHTML = `<a href="${story.image}" target="_blank" rel="noopener"><img src="${story.image}" alt=""></a><a class="zoom-link" href="${story.image}" target="_blank" rel="noopener">Mărește imaginea ↗</a>`;
+        visual.querySelector('img').alt = `Sticla ${pad(number)}, ${story.title}: etichetă, sigiliu, certificat și ambalaj`;
+      } else {
+        visual.innerHTML = `<div class="mystery-visual" aria-hidden="true"><img src="${mysteryImage}" alt=""><span>?</span></div>`;
+      }
+      $('modalBottleNum').textContent = `${pad(number)} / ${pad(totalBottles)}`;
+      $('modalBottleTitle').textContent = story ? story.title : 'Poveste nedezvăluită';
+      $('modalBottleMeta').textContent = 'Lot 01 · 750 ml · Izvor, Dolj';
+      $('modalBottleStory').textContent = story ? story.story : 'Și această sticlă va primi un nume, un simbol și o poveste a ei. Deocamdată, povestea se scrie în liniște, în pivniță.';
+      const symbol = $('modalBottleSymbol');
+      symbol.hidden = !story;
+      if (story) {
+        symbol.innerHTML = '<strong>Simbol:</strong> ';
+        symbol.append(story.symbol);
+      }
+      updateLikeUi();
+      updateStoryRequest();
+      history.replaceState(null, '', `#sticla-${pad(number)}`);
+      const modal = $('bottleModal');
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modal.querySelector('.bottle-modal-card').scrollTop = 0;
+      $('modalClose').focus({ preventScroll: true });
+    }
+
+    function closeBottleModal() {
+      const modal = $('bottleModal');
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      history.replaceState(null, '', location.pathname);
+      const option = document.querySelector(`.bottle-option[data-number="${currentBottle}"]`);
+      if (option) option.focus({ preventScroll: true });
+      currentBottle = null;
+    }
+
+    function stepBottle(direction) {
+      const next = ((currentBottle - 1 + direction + totalBottles) % totalBottles) + 1;
+      openBottleModal(next);
+    }
+
+    async function likeBottle(number) {
+      if (liked.has(number)) return;
+      liked.add(number);
+      writeSet(LIKES_KEY, liked);
+      likeCounts.set(number, (likeCounts.get(number) || 0) + 1);
+      if (currentBottle === number) {
+        $('likeBtn').classList.add('pop');
+        setTimeout(() => $('likeBtn').classList.remove('pop'), 500);
+        updateLikeUi();
+      }
+      updateGridLikes();
+      updateCarouselTools();
+      if (!db) return;
+      const { error } = await db.from('aprecieri').insert({ sticla: number });
+      if (error) console.warn('Aprecierea nu a putut fi salvată în baza de date.', error);
+    }
+
+    $('likeBtn').addEventListener('click', () => likeBottle(currentBottle));
+
+    $('storyForm').addEventListener('submit', async event => {
+      event.preventDefault();
       const form = event.currentTarget;
-      const submitButton = form.querySelector('button[type="submit"]');
-      const formData = new FormData(form);
-      const bottleNumber = formatBottleNumber(selectedBottle);
-      submitButton.disabled = true;
-      appreciationFeedback.textContent = 'Se trimite aprecierea...';
+      const feedback = $('storyFeedback');
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(':invalid');
+        feedback.textContent = firstInvalid && firstInvalid.type === 'checkbox'
+          ? 'Bifează acordul ca să-ți putem trimite povestea.'
+          : 'Completează numele și o adresă de email validă.';
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+      if (!db) { feedback.textContent = 'Momentan nu ne putem conecta. Încearcă din nou puțin mai târziu.'; return; }
 
+      const number = currentBottle;
+      const data = new FormData(form);
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      feedback.textContent = 'Se trimite...';
       try {
-        const { error } = await db.from('aprecieri_colectie').insert({
-          bottle: selectedBottle,
-          nume: String(formData.get('name') || '').trim(),
-          email: String(formData.get('email') || '').trim(),
-          telefon: String(formData.get('phone') || '').trim(),
-          mesaj: String(formData.get('message') || '').trim(),
-          consimtamant: formData.get('consent') === 'on'
+        const { error } = await db.from('cereri_poveste').insert({
+          sticla: number,
+          nume: String(data.get('name') || '').trim(),
+          email: String(data.get('email') || '').trim(),
+          mesaj: String(data.get('message') || '').trim() || null,
+          consimtamant: data.get('consent') === 'on'
         });
         if (error) throw error;
-
+        requested.add(number);
+        writeSet(REQUESTS_KEY, requested);
+        if (!liked.has(number)) likeBottle(number);
         form.reset();
-        selectedBottle = null;
-        selectedBottleInput.value = '';
-        selectedBottleLabel.textContent = 'Selectează mai întâi o sticlă din colecție.';
-        appreciationFeedback.textContent = `Aprecierea pentru sticla nr. ${bottleNumber} a fost înregistrată. Nu este o rezervare sau o comandă.`;
+        if (currentBottle === number) updateStoryRequest();
       } catch (error) {
-        console.error('Nu s-a putut înregistra aprecierea colecției.', error);
-        const code = error && error.code;
-        if (code === 'PGRST205' || code === '42P01') {
-          appreciationFeedback.textContent = 'Formularul nu este configurat în baza de date. Rulează scriptul supabase-aprecieri.sql.';
-        } else if (code === '42501') {
-          appreciationFeedback.textContent = 'Baza de date a refuzat aprecierea. Verifică permisiunile din Supabase.';
-        } else {
-          appreciationFeedback.textContent = 'Aprecierea nu a putut fi trimisă. Încearcă din nou mai târziu.';
-        }
+        console.error('Cererea nu a putut fi trimisă.', error);
+        feedback.textContent = 'Nu am reușit să trimitem cererea. Încearcă din nou puțin mai târziu.';
       } finally {
-        submitButton.disabled = false;
+        button.disabled = false;
       }
     });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    $('modalClose').addEventListener('click', closeBottleModal);
+    $('prevBottle').addEventListener('click', () => stepBottle(-1));
+    $('nextBottle').addEventListener('click', () => stepBottle(1));
+    $('bottleModal').addEventListener('click', event => { if (event.target === event.currentTarget) closeBottleModal(); });
+    document.addEventListener('keydown', event => {
+      if (!$('bottleModal').classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeBottleModal();
+      const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+      if (!typing && event.key === 'ArrowRight') stepBottle(1);
+      if (!typing && event.key === 'ArrowLeft') stepBottle(-1);
+    });
+
+    async function loadLikeCounts() {
+      if (!db) return;
+      const { data, error } = await db.rpc('numar_aprecieri');
+      if (error) { console.warn('Numărul de aprecieri nu este disponibil.', error); return; }
+      (data || []).forEach(row => likeCounts.set(Number(row.sticla), Number(row.total)));
+      updateGridLikes();
+      updateCarouselTools();
+      if (currentBottle) updateLikeUi();
+    }
+
+    // ---- Carusel spațial ----
+    const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>';
+    const EXPAND_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const slides = revealedNumbers.map(number => ({ number, ...stories[number], img: stories[number].thumb || stories[number].image }));
+    const nextHidden = revealedNumbers.length ? Math.max(...revealedNumbers) + 1 : 1;
+    if (nextHidden <= totalBottles) {
+      slides.push({ number: nextHidden, title: 'În curând', img: mysteryImage, mystery: true,
+        story: 'Următoarea sticlă își așteaptă numele și simbolul. Povestea ei se scrie chiar acum, în liniștea pivniței.' });
+    }
+    const stage = $('carouselStage');
+    const cards = [];
+    let active = 0;
+    let autoplay = null;
+
+    slides.forEach((slide, index) => {
+      const card = document.createElement('article');
+      card.className = 'c-card';
+      card.tabIndex = -1;
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-roledescription', 'diapozitiv');
+      card.setAttribute('aria-label', `${index + 1} din ${slides.length}: sticla ${pad(slide.number)}, ${slide.title}`);
+      card.innerHTML = `<img src="${slide.img}" alt="" ${index > 2 ? 'loading="lazy"' : ''} decoding="async">
+        <span class="c-chip">${EXPAND_SVG}<span class="c-chip-text">Deschide povestea</span></span>
+        <span class="c-num">${pad(slide.number)} / ${pad(totalBottles)}</span>
+        <div class="c-glass"><h3></h3><span class="c-sub"></span><p></p><span class="c-loc">${PIN_SVG}Izvor, Dolj · Lot 01</span></div>`;
+      card.querySelector('h3').textContent = slide.mystery ? `Sticla ${pad(slide.number)}` : slide.title;
+      card.querySelector('.c-sub').textContent = slide.mystery ? 'În curând' : `Sticla ${pad(slide.number)}`;
+      card.querySelector('p').textContent = slide.story;
+      card.addEventListener('click', () => {
+        if (index === active) openBottleModal(slide.number);
+        else goTo(index);
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); }
+      });
+      stage.appendChild(card);
+      cards.push(card);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Sticla ${pad(slide.number)}`);
+      dot.addEventListener('click', () => goTo(index));
+      $('carDots').appendChild(dot);
+    });
+
+    function layoutCards() {
+      const narrow = window.matchMedia('(max-width: 600px)').matches;
+      const offsetsX = narrow ? [0, 150, 230] : [0, 300, 520];
+      const n = slides.length;
+      cards.forEach((card, index) => {
+        let offset = index - active;
+        if (offset > n / 2) offset -= n;
+        if (offset < -n / 2) offset += n;
+        const distance = Math.abs(offset);
+        const side = Math.sign(offset);
+        const visible = distance <= (narrow ? 1 : 2);
+        const x = side * (offsetsX[Math.min(distance, 2)] + Math.max(distance - 2, 0) * 120);
+        const scale = [1, .8, .66][Math.min(distance, 2)];
+        const rotate = -side * [0, 24, 32][Math.min(distance, 2)];
+        const z = -distance * 140;
+        card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotate}deg) scale(${scale})`;
+        card.style.zIndex = String(10 - distance);
+        card.style.opacity = visible ? '1' : '0';
+        card.style.pointerEvents = visible ? 'auto' : 'none';
+        card.classList.toggle('active', distance === 0);
+        card.tabIndex = visible ? 0 : -1;
+        card.setAttribute('aria-hidden', String(!visible));
+      });
+    }
+
+    function updateCarouselTools() {
+      const slide = slides[active];
+      if (!slide) return;
+      const isLiked = liked.has(slide.number);
+      $('toolLike').classList.toggle('liked', isLiked);
+      $('toolLike').setAttribute('aria-pressed', String(isLiked));
+      $('toolLike').querySelector('path').setAttribute('fill-opacity', isLiked ? '1' : '0');
+      const count = likeText(slide.number);
+      $('ctrlSub').textContent = slide.mystery ? 'Poveste nedezvăluită' : `Sticla ${pad(slide.number)}${count ? ' · ♥ ' + count : ''}`;
+    }
+
+    function goTo(index, fromAutoplay = false) {
+      active = (index + slides.length) % slides.length;
+      const slide = slides[active];
+      layoutCards();
+      $('showcaseBg').style.backgroundImage = `url('${slide.img}')`;
+      $('showcaseCounter').textContent = `${active + 1} / ${slides.length}`;
+      $('ctrlThumb').src = slide.img;
+      $('ctrlTitle').textContent = slide.mystery ? `Sticla ${pad(slide.number)} · În curând` : slide.title;
+      document.querySelectorAll('#carDots button').forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
+      updateCarouselTools();
+      if (!fromAutoplay) restartAutoplay();
+    }
+
+    function restartAutoplay() {
+      clearInterval(autoplay);
+      if (slides.length < 2) return;
+      autoplay = setInterval(() => goTo(active + 1, true), 5000);
+    }
+
+    function showToast(text) {
+      const toast = $('toolsToast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    $('carPrev').addEventListener('click', () => goTo(active - 1));
+    $('carNext').addEventListener('click', () => goTo(active + 1));
+    $('ctrlInfo').addEventListener('click', () => openBottleModal(slides[active].number));
+    $('toolInfo').addEventListener('click', () => openBottleModal(slides[active].number));
+    $('toolLike').addEventListener('click', () => {
+      const number = slides[active].number;
+      if (liked.has(number)) { showToast('Ți-a plăcut deja ♥'); return; }
+      likeBottle(number);
+      showToast('Mulțumim! ♥');
+    });
+    $('toolLink').addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}#sticla-${pad(slides[active].number)}`;
+      try { await navigator.clipboard.writeText(url); showToast('Link copiat'); }
+      catch (e) { showToast(url); }
+    });
+
+    const showcase = $('showcase');
+    showcase.addEventListener('mouseenter', () => clearInterval(autoplay));
+    showcase.addEventListener('mouseleave', restartAutoplay);
+    showcase.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) clearInterval(autoplay); });
+    showcase.addEventListener('focusout', event => { if (!showcase.contains(event.relatedTarget) && !showcase.matches(':hover')) restartAutoplay(); });
+    showcase.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); }
+    });
+    let swipeStart = null;
+    stage.addEventListener('pointerdown', event => { swipeStart = event.clientX; });
+    stage.addEventListener('pointerup', event => {
+      if (swipeStart === null) return;
+      const delta = event.clientX - swipeStart;
+      swipeStart = null;
+      if (Math.abs(delta) > 45) {
+        stage.dataset.swiped = '1';
+        setTimeout(() => { delete stage.dataset.swiped; }, 50);
+        goTo(active + (delta < 0 ? 1 : -1));
+      }
+    });
+    stage.addEventListener('click', event => {
+      if (stage.dataset.swiped) { event.stopPropagation(); }
+    }, true);
+    window.addEventListener('resize', layoutCards);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(autoplay); else restartAutoplay(); });
+    goTo(0);
+
     renderBottles();
+    loadLikeCounts();
+    const deepLink = location.hash.match(/^#sticla-(\d{1,3})$/);
+    if (deepLink) {
+      const number = Number(deepLink[1]);
+      if (number >= 1 && number <= totalBottles) openBottleModal(number);
+    }
   </script>
 </body>
 </html>
