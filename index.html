@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Descoperă povestea cramei LISANDRU DeColecție și explorează colecția de vinuri. Site exclusiv de prezentare, fără vânzare." />
-  <meta name="keywords" content="crama Lisandru, povestea cramei, vin de familie, colecția Lisandru, prezentare vin" />
+  <meta name="description" content="LISANDRU DeColecție – povestea unei vii de familie din Izvor, Dolj. 100 de sticle numerotate, 100 de povești. Descoperă-le și adoptă o viță." />
+  <meta name="keywords" content="crama Lisandru, povestea cramei, vin de familie, colecția Lisandru, Izvor Dolj, adoptă o viță" />
   <meta name="author" content="LISANDRU DeColecție" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="LISANDRU DeColecție – Povestea cramei" />
-  <meta property="og:description" content="O prezentare a cramei LISANDRU și a colecției sale de vinuri. Fără comenzi sau vânzare." />
+  <meta property="og:title" content="LISANDRU DeColecție – Picături din cer" />
+  <meta property="og:description" content="100 de sticle numerotate, 100 de povești. Povestea unei vii de familie din Izvor, Dolj." />
+  <meta property="og:image" content="img/afis-lisandru.webp" />
   <meta property="og:locale" content="ro_RO" />
 
-  <title>LISANDRU DeColecție – Povestea cramei</title>
+  <title>LISANDRU DeColecție – Picături din cer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "LISANDRU DeColecție",
-    "description": "Site de prezentare a cramei LISANDRU și a colecției sale de vinuri."
+    "description": "Povestea cramei de familie LISANDRU din Izvor, Dolj, și a colecției sale de 100 de sticle numerotate."
   }
   </script>
 
@@ -194,8 +198,9 @@
     }
     .brand svg { width: 30px; height: 30px; }
 
-    .nav-links { display: flex; align-items: center; gap: 2.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; }
     .nav-links a {
+      white-space: nowrap;
       font-family: 'Jost', sans-serif;
       font-size: .74rem;
       font-weight: 400;
@@ -243,6 +248,7 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
+      padding-block: 6.5rem 3rem;
       position: relative;
       overflow: hidden;
       background:
@@ -311,7 +317,7 @@
       transition: border-color .3s, background .3s, transform .3s;
     }
     .hero-order:hover, .hero-order:focus-visible { border-color: var(--gold); background: linear-gradient(110deg, rgba(198,162,80,.22), rgba(28,26,21,.86) 65%); transform: translateY(-2px); }
-    .hero-order:focus-visible, .hero-bulk-order:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+    .hero-order:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
     .hero-order-label {
       display: block;
       margin-bottom: .3rem;
@@ -322,22 +328,6 @@
       text-transform: uppercase;
     }
     .hero-order-copy { color: var(--ivory); font: 400 1rem/1.3 'Playfair Display', serif; }
-    .hero-bulk-order {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-      width: min(100%, 520px);
-      margin-top: 1.2rem;
-      padding: 1rem 1.15rem;
-      border: 1px solid var(--line);
-      background: rgba(28,26,21,.78);
-      transition: border-color .3s, background .3s;
-    }
-    .hero-bulk-order:hover { border-color: var(--gold); background: rgba(198,162,80,.08); }
-    .hero-bulk-order:focus-visible { border-color: var(--gold); background: rgba(198,162,80,.08); }
-    .hero-bulk-order-copy { color: var(--ivory); font: 400 1rem/1.3 'Playfair Display', serif; }
-    .hero-bulk-order-label { display: block; margin-bottom: .25rem; color: var(--gold); font: 500 .58rem/1.4 'Jost',sans-serif; letter-spacing: .16em; text-transform: uppercase; }
     .harvest-links { padding-block: clamp(3.5rem,7vw,6rem); background: var(--black-soft); }
     .harvest-links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .harvest-link { min-height: 190px; padding: 1.8rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(28,26,21,.65), rgba(14,13,12,.35)); transition: transform .35s, border-color .35s; }
@@ -456,6 +446,9 @@
       z-index: 3;
     }
     .story-copy p { margin-bottom: 1.3rem; color: var(--muted); }
+    .story-photo { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+    .story-figure:hover .story-photo { transform: scale(1.04); }
+    .story-figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,9,8,.75), transparent 45%); pointer-events: none; }
     .story-copy p strong { color: var(--cream); font-weight: 400; }
     .sig {
       font-family: 'Cormorant Garamond', serif;
@@ -547,7 +540,8 @@
     /* =========================================================
        PRODUS
     ========================================================= */
-    #colectia { background: var(--black-soft); }
+    #colectia { background: var(--black); }
+    #profil { background: var(--black-soft); text-align: center; }
     .product-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -571,29 +565,57 @@
       aspect-ratio: 1;
     }
     .pg-item.main { aspect-ratio: auto; }
+    .pg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .pg-item:hover img { transform: scale(1.05); }
+    .pg-item .tag { text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+
+    /* =========================================================
+       POVEȘTILE STICLELOR
+    ========================================================= */
+    #povesti { background: var(--black-soft); }
+    .stories-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .stories-progress { min-width: 220px; padding-left: 2rem; border-left: 1px solid var(--line); }
+    .stories-progress strong { display: block; font: 400 2.6rem/1 'Playfair Display', serif; color: var(--gold); }
+    .stories-progress strong small { font-size: 1.1rem; color: var(--muted); }
+    .stories-progress > span { display: block; margin-top: .4rem; font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+    .progress-bar { height: 2px; margin-top: 1rem; background: var(--line); }
+    .progress-bar i { display: block; height: 100%; width: 0; background: var(--gold); box-shadow: 0 0 10px var(--gold); transition: width 1.5s ease; }
+    .stories-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 1rem; margin-top: 3rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent; }
+    .story-card { scroll-snap-align: start; display: flex; flex-direction: column; padding: 1rem 1rem 1.4rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(28,26,21,.65), rgba(14,13,12,.35)); transition: transform .35s, border-color .35s; }
+    .story-card:hover, .story-card:focus-visible { transform: translateY(-6px); border-color: var(--gold); }
+    .story-img { display: grid; place-items: center; aspect-ratio: 3/4; margin-bottom: 1.1rem; overflow: hidden; background: #0f0e0b; }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .story-card:hover .story-img img { transform: scale(1.06); }
+    .story-num { font: 400 .78rem 'Playfair Display', serif; letter-spacing: .18em; color: var(--gold); }
+    .story-card h3 { margin-top: .4rem; font-size: 1.5rem; color: var(--ivory); }
+    .story-card p { margin-top: .4rem; font-size: .84rem; color: var(--muted); }
+    .story-card.mystery { border-style: dashed; }
+    .story-card.mystery .story-img { position: relative; }
+    .story-card.mystery .story-img span { position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 5rem 'Cormorant Garamond', serif; color: var(--gold); opacity: .7; animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: .85; } }
+
+    /* =========================================================
+       ADOPTĂ O VIȚĂ
+    ========================================================= */
+    .adopt-teaser { padding-block: clamp(6rem, 13vw, 10rem); background: linear-gradient(90deg, rgba(14,13,12,.95) 0%, rgba(14,13,12,.75) 50%, rgba(14,13,12,.35) 100%), url('img/via-izvor.webp') center 70% / cover no-repeat; }
+    .adopt-inner { max-width: 640px; }
+    .adopt-teaser .lead { margin-top: 1.4rem; color: var(--cream); }
     .pg-item .tag {
       position: absolute; top: .8rem; left: .8rem;
       font-size: .54rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); z-index: 3;
     }
-    .product-info .price-row {
-      display: flex; align-items: baseline; gap: 1rem; margin: 1.6rem 0 .4rem;
-    }
-    .product-info .price { font-family:'Playfair Display',serif; font-size: 2.8rem; color: var(--gold); }
-    .product-info .price small { font-size: 1rem; color: var(--muted); }
     .product-info .edition {
       display:inline-block; font-size:.66rem; letter-spacing:.28em; text-transform:uppercase;
       color: var(--gold); border:1px solid var(--line); padding:.4rem .9rem; margin-bottom:1.4rem;
     }
     .spec-list { margin: 1.8rem 0 2.2rem; border-top: 1px solid var(--line); }
     .spec-list li {
-      display: flex; justify-content: space-between;
+      display: flex; justify-content: space-between; gap: 1rem;
       padding: .85rem 0; border-bottom: 1px solid var(--line);
       font-size: .88rem;
     }
-    .spec-list li span:first-child { color: var(--muted); letter-spacing: .06em; }
-    .spec-list li span:last-child { color: var(--cream); }
-    .stock-note { font-size:.78rem; color: var(--muted); margin-top:1rem; display:flex; align-items:center; gap:.6rem; }
-    .stock-note .dot { width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold); }
+    .spec-list li > span:first-child { color: var(--muted); letter-spacing: .06em; }
+    .spec-list li > span:last-child { color: var(--cream); text-align: right; }
 
     /* =========================================================
        DE CE E DIFERIT
@@ -624,9 +646,8 @@
     }
 
     /* =========================================================
-       RECENZII
+       PROFIL
     ========================================================= */
-    #recenzii { background: var(--black-soft); text-align: center; }
     .reviews {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -653,7 +674,7 @@
     /* =========================================================
        CONTACT
     ========================================================= */
-    #despre-site { background: var(--black); }
+    #contact { background: var(--black); }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -720,19 +741,7 @@
     @media (max-width: 1200px) {
       .hero-scroll { display: none; }
     }
-    @media (max-width: 960px) {
-      #acasa { align-items: flex-start; padding-top: 9rem; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-copy { order: 0; padding-top: 2rem; }
-      .hero-visual { min-height: 30vh; order: -1; align-items: flex-start; }
-      .hero-visual::before { width: 320px; height: 320px; }
-      .hero-visual::after { width: 220px; height: 220px; }
-      .bottle { max-height: 38vh; }
-      .story-grid, .product-grid, .contact-grid { grid-template-columns: 1fr; }
-      .story-figure { max-width: 420px; margin-inline: auto; }
-      .why-grid, .reviews { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-
+    @media (max-width: 1180px) {
       .nav-links {
         position: fixed;
         inset: 0 0 0 auto;
@@ -751,6 +760,19 @@
       .nav-links.open { transform: translateX(0); }
       .nav-links a { font-size: 1rem; }
       .nav-toggle { display: flex; z-index: 110; }
+    }
+    @media (max-width: 960px) {
+      #acasa { align-items: flex-start; padding-top: 9rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { order: 0; padding-top: 2rem; }
+      .hero-visual { min-height: 30vh; order: -1; align-items: flex-start; }
+      .hero-visual::before { width: 320px; height: 320px; }
+      .hero-visual::after { width: 220px; height: 220px; }
+      .bottle { max-height: 38vh; }
+      .story-grid, .product-grid, .contact-grid { grid-template-columns: 1fr; }
+      .story-figure { max-width: 420px; margin-inline: auto; }
+      .why-grid, .reviews { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
       .harvest-links-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
@@ -759,7 +781,6 @@
       .product-gallery .main { grid-row: auto; aspect-ratio: 3/4; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .hero-order { align-items: stretch; flex-direction: column; gap: .9rem; }
-      .hero-bulk-order { align-items: flex-start; flex-direction: column; gap: .3rem; }
     }
   </style>
 </head>
@@ -777,14 +798,12 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#acasa">Acasă</a></li>
-      <li><a href="#poveste">Povestea noastră</a></li>
+      <li><a href="#poveste">Povestea</a></li>
       <li><a href="#vinul">Vinul</a></li>
-      <li><a href="#colectia">Colecția</a></li>
-      <li><a href="inchiriaza-vita.html">Via familiei</a></li>
+      <li><a href="via-familiei.html">Adoptă o viță</a></li>
       <li><a href="galerie.html">Galerie</a></li>
       <li><a href="ziua1.html">Recolta</a></li>
-      <li><a href="#despre-site">Despre site</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="colectie.html" class="nav-cta">Explorează colecția</a></li>
     </ul>
 
@@ -799,13 +818,13 @@
       <div class="hero-grid">
         <div class="hero-copy reveal">
           <span class="eyebrow">LISANDRU DeColecție · Vin roșu de familie</span>
-          <h1 class="hero-concept">*LISANDRU*<span>Picături din cer.</span></h1>
+          <h1 class="hero-concept">LISANDRU<span>Picături din cer.</span></h1>
           <p class="hero-subheadline">„Priviți apa care cade din cer peste viile noastre. Ea intră în rădăcinile viței-de-vie și se
              transformă în vin. Dovadă constantă că Dumnezeu ne iubește și dorește să ne vadă fericiți.”<br />Benjamin Franklin.</p>
           <a class="hero-order" href="colectie.html" aria-label="Explorează colecția de sticle numerotate">
             <div>
               <span class="hero-order-label">Colecția · Lotul 01</span>
-              <p class="hero-order-copy">Explorează sticlele și povestea fiecăreia.</p>
+              <p class="hero-order-copy"><span data-total-bottles>100</span> de sticle, <span data-total-bottles>100</span> de povești. Descoperă-le pe rând.</p>
             </div>
           </a>
           <div class="hero-actions" style="margin-top:1rem;">
@@ -814,9 +833,9 @@
         </div>
 
         <div class="hero-visual reveal">
-          <img class="bottle" src="poza.webp" alt="Sticlă LISANDRU DeColecție" />
+          <img class="bottle" src="img/afis-lisandru.webp" alt="Sticlă LISANDRU din frunze de viță, deasupra rândurilor de vie" />
           <a class="hero-photo-cta" href="colectie.html">
-            Descopera acum
+            Descoperă povestea
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
           </a>
         </div>
@@ -832,9 +851,9 @@
   <section class="harvest-links" aria-label="Descoperă colecția">
     <div class="container">
       <div class="harvest-links-grid">
-        <a class="harvest-link" href="#colectia"><span class="idx">01</span><h3><span id="collectionCardCount">0</span> DE STICLE</h3><p>O colecție limitată, fiecare sticlă numerotată.</p></a>
+        <a class="harvest-link" href="#povesti"><span class="idx">01</span><h3><span data-total-bottles>100</span> de povești</h3><p>Fiecare sticlă are un număr, un nume și un simbol. Unele încă așteaptă să fie dezvăluite.</p></a>
         <a class="harvest-link" href="#poveste"><span class="idx">02</span><h3>Povestea vinului</h3><p>Locul, oamenii și timpul din spatele fiecărei sticle.</p></a>
-        <a class="harvest-link" href="inchiriaza-vita.html"><span class="idx">03</span><h3>Via familiei</h3><p>Descoperă ritmul viei și grija din spatele fiecărei recolte.</p></a>
+        <a class="harvest-link" href="via-familiei.html"><span class="idx">03</span><h3>Adoptă o viță</h3><p>Alege o viță reală din via noastră și urmărește-i viața, anotimp cu anotimp.</p></a>
       </div>
     </div>
   </section>
@@ -844,23 +863,14 @@
     <div class="container">
       <div class="story-grid">
         <div class="story-figure reveal">
-          <div class="photo">
-            <div class="glow">
-              <svg width="140" height="180" viewBox="0 0 140 180" fill="none">
-                <path d="M30 40c0 0 20 30 40 30s40-30 40-30" stroke="#C6A250" stroke-width="1" opacity=".5"/>
-                <path d="M25 60c15 20 30 26 45 26s30-6 45-26v70c0 14-20 26-45 26s-45-12-45-26V60z" fill="#241E15" stroke="#C6A250" stroke-opacity=".4"/>
-                <path d="M55 30h30l-4 34a11 11 0 01-22 0l-4-34z" fill="#3A0A14" stroke="#C6A250" stroke-opacity=".5"/>
-                <ellipse cx="70" cy="118" rx="45" ry="12" fill="#3A0A14" opacity=".7"/>
-              </svg>
-            </div>
-          </div>
-          <span class="frame-label">Pivnița familiei · 1968</span>
+          <img class="story-photo" src="img/via-izvor.webp" alt="Rândurile de vie de la Izvor, la apus" loading="lazy" />
+          <span class="frame-label">Via familiei · Izvor, Dolj</span>
         </div>
 
         <div class="story-copy reveal">
           <span class="eyebrow">Povestea noastră</span>
           <h2 class="section-title">O rețetă de familie,<br/><em>trecută prin timp.</em></h2>
-          <p style="margin-top:1.8rem;">Totul a început într-o <strong>pivniță de la marginea satului</strong>, cu o rețetă scrisă de mână și o promisiune: să facem un vin care merită păstrat, nu doar băut.</p>
+          <p style="margin-top:1.8rem;">Totul a început la <strong>Izvor, în Dolj</strong>, într-o pivniță de la marginea satului, cu o rețetă scrisă de mână și o promisiune: să facem un vin care merită păstrat, nu doar băut.</p>
           <p>An după an, aceleași mâini au ales strugurii, au vegheat butoaiele și au așteptat. <strong>Nu ne grăbim niciodată</strong> — pentru că răbdarea se simte în fiecare pahar.</p>
           <p>LISANDRU DeColecție se naște din <strong>pasiune și tradiție</strong>, în loturi mici, cât să rămână autentic. Nu facem vin pentru rafturi. Facem vin pentru momente care contează.</p>
           <p class="sig">Familia Lisandru
@@ -879,12 +889,12 @@
         <span class="num">01</span>
         <span class="txt">Lot</span>
       </div>
-      <h2 class="section-title" style="max-width:16ch; margin-inline:auto;">O ediție creată în <em>cantitate limitată.</em></h2>
-      <p class="vinul-quote">Sticla ta face parte dintr-o poveste unică.</p>
+      <h2 class="section-title" style="max-width:16ch; margin-inline:auto;"><span data-total-bottles>100</span> de sticle. <em><span data-total-bottles>100</span> de povești.</em></h2>
+      <p class="vinul-quote">Fiecare sticlă poartă un nume, un simbol și o poveste care nu se repetă.</p>
 
       <div class="vinul-meta">
         <div class="item">
-          <div class="k" id="lotBottleCount">0</div>
+          <div class="k" data-total-bottles>100</div>
           <div class="l">Sticle în lot</div>
         </div>
         <div class="item">
@@ -893,11 +903,11 @@
         </div>
         <div class="item">
           <div class="k">Roșu</div>
-          <div class="l">Vin sec de familie</div>
+          <div class="l">Cabernet Sauvignon, sec</div>
         </div>
         <div class="item">
-          <div class="k">Mic</div>
-          <div class="l">Producție în loturi mici</div>
+          <div class="k">Izvor</div>
+          <div class="l">Dolj · Oltenia</div>
         </div>
       </div>
     </div>
@@ -915,43 +925,41 @@
     </div>
   </section>
 
+  <!-- ================= POVEȘTILE STICLELOR ================= -->
+  <section id="povesti" class="pad">
+    <div class="container">
+      <div class="stories-head reveal">
+        <div>
+          <span class="eyebrow">Poveștile sticlelor</span>
+          <h2 class="section-title">O poveste nouă, <em>pe rând.</em></h2>
+          <p class="lead" style="margin-top:1.2rem;">Fiecare sticlă primește un nume și un simbol. Le dezvăluim una câte una, în ritmul viei.</p>
+        </div>
+        <div class="stories-progress" aria-live="polite">
+          <strong><span id="revealedCount">0</span><small> / <span data-total-bottles>100</span></small></strong>
+          <span>povești dezvăluite</span>
+          <div class="progress-bar"><i id="revealedBar"></i></div>
+        </div>
+      </div>
+      <div class="stories-track reveal" id="storiesTrack"></div>
+    </div>
+  </section>
+
   <!-- ================= COLECȚIA / PRODUS ================= -->
   <section id="colectia" class="pad">
     <div class="container">
       <div class="product-grid">
         <div class="product-gallery reveal">
           <div class="pg-item main">
-            <span class="tag">Sticla · față</span>
-            <div class="photo"><div class="glow">
-              <svg width="90" height="240" viewBox="0 0 90 240" fill="none">
-                <rect x="34" y="4" width="22" height="24" rx="2" fill="#4A3527"/>
-                <path d="M36 28h18v34c0 4 9 9 9 22v140a8 8 0 01-8 8H35a8 8 0 01-8-8V84c0-13 9-18 9-22V28z" fill="#14110C" stroke="#C6A250" stroke-opacity=".5"/>
-                <rect x="30" y="130" width="30" height="76" rx="1" fill="#EBE3D3"/>
-                <text x="45" y="158" text-anchor="middle" font-family="Playfair Display" font-size="8" fill="#3A2A1E">LISANDRU</text>
-                <text x="45" y="186" text-anchor="middle" font-family="Playfair Display" font-size="7" fill="#C6A250">Lot 01</text>
-              </svg>
-            </div></div>
+            <span class="tag">Sticla 001 · Începutul</span>
+            <img src="img/crop-001-sticla.webp" alt="Sticla LISANDRU 001, Începutul" loading="lazy" />
           </div>
           <div class="pg-item">
-            <span class="tag">Etichetă</span>
-            <div class="photo"><div class="glow">
-              <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
-                <rect x="14" y="10" width="42" height="50" rx="2" fill="#EBE3D3"/>
-                <text x="35" y="30" text-anchor="middle" font-family="Playfair Display" font-size="7" fill="#3A2A1E">LISANDRU</text>
-                <line x1="24" y1="36" x2="46" y2="36" stroke="#C6A250"/>
-                <text x="35" y="50" text-anchor="middle" font-family="Cormorant Garamond" font-size="7" font-style="italic" fill="#C6A250">DeColecție</text>
-              </svg>
-            </div></div>
+            <span class="tag">Sigiliul</span>
+            <img src="img/crop-002-sigiliu.webp" alt="Sigiliu din ceară roșie și numărul sticlei" loading="lazy" />
           </div>
           <div class="pg-item">
             <span class="tag">Cutia</span>
-            <div class="photo"><div class="glow">
-              <svg width="80" height="70" viewBox="0 0 80 70" fill="none">
-                <path d="M18 22l22-8 22 8-22 8-22-8z" fill="#4A3527" stroke="#C6A250" stroke-opacity=".5"/>
-                <path d="M18 22v26l22 8V30L18 22z" fill="#3A2A1E" stroke="#C6A250" stroke-opacity=".4"/>
-                <path d="M62 22v26l-22 8V30l22-8z" fill="#2A1E15" stroke="#C6A250" stroke-opacity=".4"/>
-              </svg>
-            </div></div>
+            <img src="img/crop-002-cutie.webp" alt="Cutie din lemn cu sticla 002, Rădăcina" loading="lazy" />
           </div>
         </div>
 
@@ -959,13 +967,15 @@
           <span class="eyebrow">Colecția</span>
           <h2 class="section-title">LISANDRU <em>DeColecție</em></h2>
           <p class="lead" style="margin-top:1rem;">Vin Roșu — Lot 01</p>
-          <span class="edition">Ediție limitată</span>
+          <span class="edition">Ediție de colecție</span>
 
           <ul class="spec-list">
             <li><span>Tip</span><span>Vin roșu sec de familie</span></li>
-            <li><span>Lot</span><span>01 · producție limitată</span></li>
+            <li><span>Soi</span><span>Cabernet Sauvignon</span></li>
+            <li><span>Origine</span><span>Izvor · Dolj · Oltenia</span></li>
+            <li><span>Lot</span><span>01 · <span data-total-bottles>100</span> de sticle</span></li>
             <li><span>Volum</span><span>750 ml</span></li>
-            <li><span>Numerotare</span><span>Fiecare sticlă numerotată</span></li>
+            <li><span>Fiecare sticlă</span><span>Număr, nume, sigiliu și semnătură</span></li>
           </ul>
 
           <div class="hero-actions" style="margin-top:2rem;">
@@ -1029,7 +1039,7 @@
           <p>Note de fructe coapte și vanilie, cu accente care se schimbă în funcție de sticlă și de păstrare.</p>
           <div class="who">
             <span class="av">01</span>
-            <div><div class="name">Note aromatice</div><div class="role">Descriere de prezentare</div></div>
+            <div><div class="name">Note aromatice</div><div class="role">Lotul 01</div></div>
           </div>
         </article>
         <article class="review reveal">
@@ -1037,7 +1047,7 @@
           <p>Un vin roșu sec, cu structură formată în timpul fermentării și maturării în pivniță.</p>
           <div class="who">
             <span class="av">02</span>
-            <div><div class="name">Caracter</div><div class="role">Descriere de prezentare</div></div>
+            <div><div class="name">Caracter</div><div class="role">Lotul 01</div></div>
           </div>
         </article>
         <article class="review reveal">
@@ -1045,28 +1055,47 @@
           <p>Finalul păstrează note calde, cu o evoluție influențată de soi, an și condițiile recoltei.</p>
           <div class="who">
             <span class="av">03</span>
-            <div><div class="name">Evoluție</div><div class="role">Descriere de prezentare</div></div>
+            <div><div class="name">Evoluție</div><div class="role">Lotul 01</div></div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= DESPRE SITE ================= -->
-  <section id="despre-site" class="pad">
+  <!-- ================= ADOPTĂ O VIȚĂ ================= -->
+  <section id="adopta" class="adopt-teaser">
+    <div class="container reveal"><div class="adopt-inner">
+      <span class="eyebrow">Joc · Sezonul <span data-vine-season>2027</span></span>
+      <h2 class="section-title">Ai propria ta <em>viță în via noastră.</em></h2>
+      <p class="lead">Alege una dintre cele <span data-total-vines>100</span> de vițe reale de la Izvor, dă-i un nume și urmărește-i viața: poze și vești din vie, de la primii muguri până la cules.</p>
+      <div class="hero-actions" style="margin-top:2.2rem;">
+        <a href="via-familiei.html#alege" class="btn solid">
+          Adoptă o viță
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a href="via-familiei.html" class="btn">Cum funcționează</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="pad">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-info reveal">
           <span class="eyebrow">Contact</span>
-          <h2 class="section-title">O poveste de familie,<br/><em>împărtășită aici.</em></h2>
-          <p class="lead" style="margin:1.4rem 0 2rem;">Această pagină prezintă crama, vinul și colecția LISANDRU. Nu preluăm comenzi, rezervări comerciale sau plăți prin acest site.</p>
-          <a href="galerie.html" class="btn solid">Vezi galeria</a>
+          <h2 class="section-title">O poveste de familie,<br/><em>împărtășită cu tine.</em></h2>
+          <p class="lead" style="margin:1.4rem 0 2rem;">Vrei să afli mai multe despre vie, despre oamenii ei sau despre o anumită sticlă? Ne găsești aici.</p>
+          <div data-contact-list></div>
         </div>
         <div class="contact-info reveal">
-          <span class="eyebrow">Colecția</span>
-          <h2 class="section-title">Explorează fiecare <em>număr.</em></h2>
-          <p class="lead" style="margin:1.4rem 0 2rem;">Poți răsfoi sticlele și trimite un mesaj de apreciere pentru preferata ta. Formularul nu este o rezervare și nu transmite o comandă.</p>
-          <a href="colectie.html" class="btn">Descoperă colecția</a>
+          <span class="eyebrow">Rămâi aproape</span>
+          <h2 class="section-title">Află primul <em>următoarea poveste.</em></h2>
+          <p class="lead" style="margin:1.4rem 0 2rem;">Apasă „♥ Îmi place” pe sticla preferată și lasă-ne adresa de email. Îți trimitem povestea ei completă și te anunțăm când dezvăluim o poveste nouă.</p>
+          <div class="hero-actions">
+            <a href="colectie.html" class="btn solid">Descoperă colecția</a>
+            <a href="galerie.html" class="btn">Vezi galeria</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1091,31 +1120,58 @@
           <a href="#acasa">Acasă</a>
           <a href="#poveste">Povestea noastră</a>
           <a href="#vinul">Vinul</a>
-          <a href="#colectia">Colecția</a>
+          <a href="#povesti">Poveștile sticlelor</a>
           <a href="galerie.html">Galerie</a>
-          <a href="#despre-site">Despre site</a>
+          <a href="#contact">Contact</a>
         </div>
         <div class="footer-col">
           <h4>Explorează</h4>
           <a href="colectie.html">Colecția de sticle</a>
-          <a href="inchiriaza-vita.html">Via familiei</a>
+          <a href="via-familiei.html">Adoptă o viță</a>
           <a href="ziua1.html">Povestea recoltei</a>
           <a href="galerie.html">Galerie foto</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> LISANDRU DeColecție · Vin roșu de familie · Ediție limitată</span>
-        <span class="age-note">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</span>
+        <span>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj</span>
         <span class="age-note">Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</span>
       </div>
     </div>
   </footer>
 
-  <script src="harvest-config.js"></script>
+  <script src="bottles.js"></script>
   <script>
-    const { totalBottles } = window.harvestConfig;
-    document.getElementById('collectionCardCount').textContent = totalBottles;
-    document.getElementById('lotBottleCount').textContent = totalBottles;
+    const { totalBottles, totalVines, vineSeasonYear } = window.siteConfig;
+    const stories = window.bottleStories;
+    document.querySelectorAll('[data-total-bottles]').forEach(el => { el.textContent = totalBottles; });
+    document.querySelectorAll('[data-total-vines]').forEach(el => { el.textContent = totalVines; });
+    document.querySelectorAll('[data-vine-season]').forEach(el => { el.textContent = vineSeasonYear; });
+
+    // ---- Poveștile sticlelor ----
+    const pad = n => String(n).padStart(3, '0');
+    const revealed = Object.keys(stories).map(Number).sort((a, b) => a - b);
+    document.getElementById('revealedCount').textContent = revealed.length;
+    document.getElementById('revealedBar').style.width = `${(revealed.length / totalBottles) * 100}%`;
+    const track = document.getElementById('storiesTrack');
+    revealed.forEach(number => {
+      const s = stories[number];
+      const card = document.createElement('a');
+      card.className = 'story-card';
+      card.href = `colectie.html#sticla-${pad(number)}`;
+      card.innerHTML = `<div class="story-img"><img src="${s.thumb || s.image}" alt="" loading="lazy"></div><span class="story-num">${pad(number)} / ${pad(totalBottles)}</span><h3></h3><p></p>`;
+      card.querySelector('img').alt = `Sticla ${pad(number)}, ${s.title}`;
+      card.querySelector('h3').textContent = s.title;
+      card.querySelector('p').textContent = s.symbol;
+      track.appendChild(card);
+    });
+    const next = revealed.length ? revealed[revealed.length - 1] + 1 : 1;
+    if (next <= totalBottles) {
+      const mystery = document.createElement('a');
+      mystery.className = 'story-card mystery';
+      mystery.href = `colectie.html#sticla-${pad(next)}`;
+      mystery.innerHTML = `<div class="story-img"><img src="${window.bottleMysteryImage}" alt="" loading="lazy"><span>?</span></div><span class="story-num">${pad(next)} / ${pad(totalBottles)}</span><h3>În curând</h3><p>Următoarea poveste se scrie acum. Află prima despre ea.</p>`;
+      track.appendChild(mystery);
+    }
 
     // ---- Navbar scroll state ----
     const navbar = document.getElementById('navbar');
@@ -1142,9 +1198,6 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // ---- Year ----
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
