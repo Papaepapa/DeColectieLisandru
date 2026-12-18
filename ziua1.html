@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Descoperă povestea recoltei și a mustului în prezentarea cramei LISANDRU DeColecție." />
   <title>Povestea recoltei · LISANDRU DeColecție</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -100,7 +103,7 @@
           <p class="lead">O privire asupra mustului și a primelor etape prin care trece strugurele în drumul său spre vin.</p>
         </div>
         <figure class="hero-image">
-          <img src="poza.webp" alt="Sticlă LISANDRU DeColecție" />
+          <img src="img/afis-lisandru.webp" alt="Sticlă LISANDRU formată din frunze de viță, deasupra viei" />
         </figure>
       </div>
     </section>
@@ -137,9 +140,9 @@
         <span class="eyebrow">Galerie foto</span>
         <h2 class="section-title">Recolta în <em>imagini.</em></h2>
         <div class="gallery-grid">
-          <figure class="gallery-item"><img src="poza.webp" alt="Sticla LISANDRU DeColecție" loading="lazy" /><figcaption>Ce va deveni mustul.</figcaption></figure>
-          <figure class="gallery-item"><img src="no01100.png" alt="Sticla numerotată LISANDRU 001" loading="lazy" /><figcaption>Lotul 01.</figcaption></figure>
-          <figure class="gallery-item"><img src="no02100.png" alt="Sticla numerotată LISANDRU 002" loading="lazy" /><figcaption>Începutul unei recolte.</figcaption></figure>
+          <figure class="gallery-item"><img src="img/via-izvor.webp" alt="Via familiei de la Izvor, la apus" loading="lazy" style="object-position:center 60%" /><figcaption>Via, înainte de cules.</figcaption></figure>
+          <figure class="gallery-item"><img src="img/crop-001-sticla.webp" alt="Sticla numerotată LISANDRU 001" loading="lazy" style="object-position:center top" /><figcaption>Ce va deveni mustul.</figcaption></figure>
+          <figure class="gallery-item"><img src="img/crop-005-sticla.webp" alt="Sticla LISANDRU 005, Toamna" loading="lazy" /><figcaption>Toamna, în sticlă.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -148,16 +151,13 @@
       <div class="container">
         <span class="eyebrow">Mai departe</span>
         <h2 class="section-title">Povestea începe <em>în vie.</em></h2>
-        <p>Descoperă oamenii, răbdarea și locul din spatele fiecărei sticle LISANDRU.</p>
+        <p>Descoperă oamenii, răbdarea și locul din spatele fiecărei sticle LISANDRU — sau adoptă o viță și urmărește-i drumul până la cules.</p>
         <a class="btn" href="index.html#poveste">Povestea familiei</a>
+        <a class="btn" href="via-familiei.html" style="background:transparent;color:var(--gold);margin-left:.6rem;">Adoptă o viță</a>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> LISANDRU DeColecție · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.<p class="site-purpose">Site exclusiv de prezentare, nu de vânzare. Nu se preiau comenzi, rezervări comerciale sau plăți.</p></footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <footer>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</footer>
 </body>
 </html>
