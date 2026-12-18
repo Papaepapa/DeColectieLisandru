@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adoptă o viță reală din via familiei LISANDRU de la Izvor, Dolj. Dă-i un nume și urmărește-i povestea, anotimp cu anotimp." />
+  <title>Adoptă o viță · LISANDRU DeColecție</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0e0d0c;
+      --black-soft: #17150f;
+      --panel: #1c1a15;
+      --cream: #ebe3d3;
+      --ivory: #f5f0e6;
+      --gold: #c6a250;
+      --gold-soft: #d8be82;
+      --muted: #a69b85;
+      --leaf: #7f8f4e;
+      --line: rgba(198,162,80,.22);
+    }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: var(--black); color: var(--cream); font: 300 16px/1.7 'Jost', sans-serif; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(74,53,39,.38), transparent 68%); }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    ::selection { background: var(--gold); color: var(--black); }
+    .container { width: min(1180px, 90%); margin-inline: auto; }
+
+    .site-header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 92px; padding-inline: clamp(1.2rem,5vw,3.4rem); border-bottom: 1px solid var(--line); background: rgba(14,13,12,.82); backdrop-filter: blur(14px); }
+    .brand { display: flex; align-items: center; gap: .7rem; font: 400 1.25rem 'Playfair Display', serif; letter-spacing: .28em; color: var(--ivory); text-transform: uppercase; }
+    .brand svg { width: 30px; height: 30px; }
+    .brand small { display: block; margin-top: .1rem; color: var(--gold); font: 500 .5rem 'Jost', sans-serif; letter-spacing: .4em; }
+    .back-link { display: inline-flex; align-items: center; gap: .65rem; color: var(--muted); font-size: .7rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: color .25s; }
+    .back-link:hover { color: var(--gold); }
+    .back-link svg { width: 16px; height: 16px; }
+    main { position: relative; z-index: 1; }
+    section.block { padding-block: clamp(4rem,8vw,7rem); }
+    section.block + section.block { border-top: 1px solid var(--line); }
+
+    .eyebrow { display: inline-block; position: relative; margin-bottom: 1.2rem; padding-left: 3.4rem; color: var(--gold); font-size: .7rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; position: absolute; left: 0; top: 50%; width: 2.6rem; height: 1px; background: var(--gold); }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.1; }
+    h1 { max-width: 13ch; color: var(--ivory); font-size: clamp(2.8rem,7vw,5.2rem); }
+    h2 { color: var(--ivory); font-size: clamp(2.1rem,5vw,3.4rem); }
+    h1 em, h2 em, h3 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; }
+    .lead { max-width: 58ch; margin-top: 1.4rem; color: var(--muted); font-size: 1.08rem; }
+    .lead strong { color: var(--cream); font-weight: 400; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 56px; padding: 1rem 2rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
+    .btn:hover { background: transparent; color: var(--gold); }
+    .btn.ghost { background: transparent; color: var(--gold); }
+    .btn.ghost:hover { background: var(--gold); color: var(--black); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,13,12,.97) 0%, rgba(14,13,12,.85) 45%, rgba(14,13,12,.55) 100%), url('img/via-izvor.webp') center 65% / cover no-repeat; }
+    .hero .container { position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2.5rem,7vw,6rem); align-items: center; }
+    .hero-facts { display: grid; grid-template-columns: repeat(2,1fr); border: 1px solid var(--line); background: rgba(14,13,12,.6); backdrop-filter: blur(6px); }
+    .hero-facts div { padding: 1.6rem 1.4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .hero-facts div:nth-child(2n) { border-right: 0; }
+    .hero-facts div:nth-last-child(-n+2) { border-bottom: 0; }
+    .hero-facts strong { display: block; color: var(--gold); font: 400 clamp(1.7rem,3.5vw,2.4rem)/1 'Playfair Display', serif; }
+    .hero-facts span { display: block; margin-top: .55rem; color: var(--muted); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+    .now-in-vine { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; padding: .9rem 1.1rem; border: 1px solid var(--line); background: rgba(14,13,12,.6); }
+    .now-in-vine .dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 0 rgba(127,143,78,.6); animation: live 2s infinite; }
+    @keyframes live { 70% { box-shadow: 0 0 0 10px rgba(127,143,78,0); } 100% { box-shadow: 0 0 0 0 rgba(127,143,78,0); } }
+    .now-in-vine small { display: block; color: var(--muted); font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; }
+    .now-in-vine strong { color: var(--ivory); font: 400 1.05rem 'Playfair Display', serif; }
+
+    /* Cum funcționează */
+    .includes { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 3rem; }
+    .include { padding: 2rem 1.7rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(28,26,21,.6), rgba(14,13,12,.35)); }
+    .include .step { color: var(--gold); font: 400 1.1rem 'Playfair Display', serif; }
+    .include svg { display: block; width: 38px; height: 38px; margin: 1rem 0 1.1rem; color: var(--gold); }
+    .include h3 { color: var(--ivory); font-size: 1.35rem; }
+    .include p { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
+
+    /* Vine picker */
+    .picker-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+    .summary { display: flex; gap: 2rem; flex-shrink: 0; padding: 1rem 0 1rem 2rem; border-left: 1px solid var(--line); }
+    .summary strong { display: block; color: var(--gold); font: 400 2rem/1 'Playfair Display', serif; }
+    .summary span { display: block; margin-top: .4rem; color: var(--muted); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.2rem; color: var(--muted); font-size: .72rem; }
+    .legend span { display: flex; align-items: center; gap: .45rem; }
+    .legend-dot { width: 10px; height: 10px; border: 1px solid var(--gold); }
+    .legend-dot.adopted { border-color: #6d6860; background: #393631; }
+    .legend-dot.mine { border-color: var(--leaf); background: var(--leaf); }
+    .legend-dot.selected { background: var(--gold); }
+    .vine-rows { display: grid; gap: 1.1rem; }
+    .vine-row { display: grid; grid-template-columns: 82px 1fr; gap: 1rem; align-items: center; }
+    .row-label { color: var(--gold); font-size: .62rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .row-vines { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .5rem; padding-bottom: .9rem; border-bottom: 1px dashed rgba(198,162,80,.18); }
+    .vine { position: relative; min-width: 0; padding: .55rem .2rem .45rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); color: var(--cream); cursor: pointer; transition: border-color .25s, background .25s, transform .25s; }
+    .vine svg { display: block; width: 26px; height: 34px; margin: 0 auto .3rem; color: var(--leaf); transition: transform .4s; }
+    .vine span { display: block; font: 400 .78rem 'Playfair Display', serif; letter-spacing: .06em; }
+    .vine:hover:not(:disabled), .vine:focus-visible:not(:disabled) { border-color: var(--gold); background: rgba(198,162,80,.08); transform: translateY(-3px); outline: none; }
+    .vine:hover:not(:disabled) svg { transform: rotate(-6deg) scale(1.08); }
+    .vine.selected { border-color: var(--gold); background: rgba(198,162,80,.18); box-shadow: inset 0 0 0 1px var(--gold); }
+    .vine.selected svg { color: var(--gold); }
+    .vine:disabled { cursor: not-allowed; opacity: .38; }
+    .vine:disabled svg { color: #6d6860; }
+    .vine.mine { opacity: 1; border-color: var(--leaf); background: rgba(127,143,78,.16); cursor: default; }
+    .vine.mine svg { color: var(--leaf); }
+    .vine.mine::after { content: "a ta"; position: absolute; top: .15rem; right: .25rem; color: var(--leaf); font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; }
+    .picker-note { margin-top: 1rem; color: var(--muted); font-size: .78rem; }
+
+    /* Adoption form */
+    .request { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2.5rem,7vw,6rem); }
+    .request-note { max-width: 42ch; margin-top: 1.2rem; color: var(--muted); }
+    .chosen { margin-top: 2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .chosen strong { display: block; color: var(--gold); font: 400 1.6rem/1.2 'Playfair Display', serif; }
+    form { display: grid; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field label { display: block; margin-bottom: .35rem; color: var(--cream); font-size: .76rem; }
+    .field label small { color: var(--muted); }
+    .field input, .field textarea { width: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); outline: 0; background: transparent; color: var(--cream); }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .consent-field { display: flex; align-items: flex-start; gap: .7rem; color: var(--muted); font-size: .76rem; }
+    .consent-field input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .25rem; accent-color: var(--gold); }
+    .feedback { min-height: 1.4em; color: var(--gold); font-size: .82rem; }
+
+    /* Certificat */
+    .certificate-wrap { grid-column: 1 / -1; text-align: center; }
+    .certificate { position: relative; max-width: 620px; margin: 0 auto; padding: clamp(2rem,6vw,3.4rem) clamp(1.4rem,5vw,3rem); background: radial-gradient(ellipse at 30% 20%, #f3ead6, #e3d5b6 80%); color: #3a2a1e; box-shadow: 0 30px 70px rgba(0,0,0,.5); text-align: center; }
+    .certificate::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(122,90,50,.45); pointer-events: none; }
+    .certificate::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(122,90,50,.2); pointer-events: none; }
+    .certificate .c-brand { font: 400 1.6rem 'Playfair Display', serif; letter-spacing: .3em; }
+    .certificate .c-sub { font: italic 400 1rem 'Cormorant Garamond', serif; color: #7a5a32; }
+    .certificate .c-title { margin-top: 1.6rem; font: 500 .7rem 'Jost', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #7a5a32; }
+    .certificate .c-vine { margin-top: .8rem; font: 400 clamp(2.2rem,6vw,3.2rem)/1 'Playfair Display', serif; }
+    .certificate .c-vine-name { margin-top: .5rem; font: italic 400 1.6rem 'Cormorant Garamond', serif; color: #7a1f33; }
+    .certificate .c-text { max-width: 40ch; margin: 1.2rem auto 0; font: 400 1.05rem/1.55 'Cormorant Garamond', serif; }
+    .certificate .c-text strong { font-weight: 600; }
+    .certificate .c-foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 2rem; font-size: .7rem; letter-spacing: .08em; color: #7a5a32; text-align: left; }
+    .certificate .c-sign { font: italic 400 1.8rem 'Cormorant Garamond', serif; color: #3a2a1e; text-align: right; }
+    .certificate .c-sign small { display: block; font: 400 .6rem 'Jost', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #7a5a32; }
+    .certificate .c-seal { position: absolute; right: 2.2rem; top: 2.2rem; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b03a4f, #6e1626); box-shadow: 0 3px 6px rgba(0,0,0,.35); display: grid; place-items: center; }
+    .certificate .c-seal svg { width: 30px; height: 30px; }
+    .certificate-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+    /* Timeline */
+    .timeline { position: relative; margin-top: 3.5rem; }
+    .timeline::before { content: ""; position: absolute; left: 140px; top: .6rem; bottom: .6rem; width: 1px; background: var(--line); }
+    .stage { position: relative; display: grid; grid-template-columns: 140px 1fr; gap: 2.4rem; padding-block: 1.4rem; }
+    .stage::before { content: ""; position: absolute; left: 136px; top: 2.05rem; width: 9px; height: 9px; border: 1px solid var(--gold); border-radius: 50%; background: var(--black); }
+    .stage.harvest::before { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .stage.now::before { background: var(--leaf); border-color: var(--leaf); box-shadow: 0 0 14px var(--leaf); }
+    .stage.now h3::after { content: "acum în vie"; margin-left: .8rem; padding: .15rem .55rem; border: 1px solid var(--leaf); color: var(--leaf); font: 500 .55rem 'Jost', sans-serif; letter-spacing: .16em; text-transform: uppercase; vertical-align: middle; }
+    .stage .when { padding-top: .35rem; color: var(--gold); font-size: .66rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .stage h3 { color: var(--ivory); font-size: 1.45rem; }
+    .stage p { max-width: 62ch; margin-top: .4rem; color: var(--muted); font-size: .95rem; }
+    .stage .you { display: inline-block; margin-top: .7rem; padding: .25rem .7rem; border: 1px solid var(--line); color: var(--cream); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* FAQ */
+    .faq { max-width: 860px; margin-top: 2.5rem; border-top: 1px solid var(--line); }
+    .faq details { padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+    .faq summary { display: flex; justify-content: space-between; gap: 1rem; color: var(--ivory); font: 400 1.15rem 'Playfair Display', serif; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--gold); }
+    .faq details[open] summary::after { content: "–"; }
+    .faq p { max-width: 70ch; margin-top: .8rem; color: var(--muted); font-size: .95rem; }
+    .faq a { color: var(--gold); }
+
+    footer { position: relative; z-index: 1; padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .72rem; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .request { grid-template-columns: 1fr; }
+      .includes { grid-template-columns: 1fr; }
+      .timeline::before { left: 4px; }
+      .stage { grid-template-columns: 1fr; gap: .3rem; padding-left: 2rem; }
+      .stage::before { left: 0; top: 1.85rem; }
+    }
+    @media (max-width: 700px) {
+      .site-header { min-height: 76px; } .brand { font-size: .95rem; } .brand svg { display: none; } .back-link span { display: none; }
+      .picker-head { align-items: stretch; flex-direction: column; }
+      .summary { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .vine-row { grid-template-columns: 1fr; gap: .6rem; }
+      .row-vines { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      .form-row { grid-template-columns: 1fr; }
+      .certificate .c-seal { width: 44px; height: 44px; right: 1.6rem; top: 1.6rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      body::before, .site-header, footer, main > section:not(#alege), #alege > .container > *:not(.request), .request > *:not(#adoptionResult), .certificate-actions, .age-gate { display: none !important; }
+      #alege { padding: 0; border: 0; }
+      .request { display: block; }
+      .certificate { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="LISANDRU DeColecție - pagina principală">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3C14 10 12 15 12 21a8 8 0 0016 0c0-6-2-11-8-18zM20 29v8M14 37h12" stroke="#C6A250" stroke-width="1.3"/></svg>
+      <span>LISANDRU<small>DeColecție</small></span>
+    </a>
+    <a href="index.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.6"/></svg><span>Înapoi la poveste</span></a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="block hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Joc · Sezonul <span data-vine-season>2027</span></span>
+          <h1>Adoptă o viță. <em>Urmărește-i povestea.</em></h1>
+          <p class="lead">În via familiei de la Izvor sunt <strong><span data-total-vines>100</span> de vițe reale</strong>, numerotate rând cu rând. Alege una, dă-i un nume și devino nașul ei pentru un sezon. Noi o îngrijim, tu îi urmărești viața: poze și vești din vie, de la primii muguri până la cules.</p>
+          <div class="actions">
+            <a href="#alege" class="btn">Alege-ți vița</a>
+            <a href="#cum" class="btn ghost">Cum funcționează</a>
+          </div>
+        </div>
+        <div>
+          <div class="hero-facts" aria-label="Pe scurt">
+            <div><strong data-total-vines>100</strong><span>Vițe reale în vie</span></div>
+            <div><strong>4</strong><span>Anotimpuri de urmărit</span></div>
+            <div><strong>Poze</strong><span>Cu vița ta, pe email</span></div>
+            <div><strong>Certificat</strong><span>De adopție, pe numele tău</span></div>
+          </div>
+          <div class="now-in-vine">
+            <span class="dot" aria-hidden="true"></span>
+            <div><small>Acum în vie</small><strong id="nowStage">Repausul de iarnă</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUM FUNCȚIONEAZĂ -->
+    <section class="block" id="cum">
+      <div class="container">
+        <span class="eyebrow">Cum funcționează</span>
+        <h2>Trei pași până la <em>vița ta.</em></h2>
+        <div class="includes">
+          <article class="include">
+            <span class="step">01</span>
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 42V22" stroke="currentColor" stroke-width="1.4"/><path d="M24 26c-6 0-11-4-12-11 7 0 12 4 12 11zM24 22c0-7 5-12 12-12 0 7-5 12-12 12z" stroke="currentColor" stroke-width="1.4"/><path d="M14 42h20" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>Alegi vița</h3>
+            <p>Uită-te pe harta viei și alege o viță liberă. Fiecare număr corespunde unei vițe reale de la Izvor.</p>
+          </article>
+          <article class="include">
+            <span class="step">02</span>
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 38l4-12L32 8l8 8-18 18-12 4z" stroke="currentColor" stroke-width="1.4"/><path d="M28 12l8 8" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>Îi dai un nume</h3>
+            <p>Botează-ți vița cum vrei: după bunica, după un loc drag sau după o amintire. Primești pe loc certificatul de adopție.</p>
+          </article>
+          <article class="include">
+            <span class="step">03</span>
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="13" width="34" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="25" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M17 13l3-5h8l3 5" stroke="currentColor" stroke-width="1.4"/></svg>
+            <h3>Îi urmărești viața</h3>
+            <p>Pe parcursul sezonului îți trimitem pe email poze cu vița ta și vești din vie, în momentele importante ale anului.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALEGE VIȚA -->
+    <section class="block" id="alege">
+      <div class="container">
+        <div class="picker-head">
+          <div>
+            <span class="eyebrow">Harta viei</span>
+            <h2>Alege-ți <em>vița.</em></h2>
+            <p class="lead">Rândurile sunt numerotate de la marginea viei spre deal. Apasă pe o viță liberă ca s-o alegi.</p>
+          </div>
+          <div class="summary" aria-live="polite">
+            <div><strong id="freeCount">100</strong><span>Libere</span></div>
+            <div><strong id="adoptedCount">0</strong><span>Adoptate</span></div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot"></i>Liberă</span>
+          <span><i class="legend-dot selected"></i>Aleasă acum</span>
+          <span><i class="legend-dot adopted"></i>Adoptată</span>
+          <span><i class="legend-dot mine"></i>Vița ta</span>
+        </div>
+        <div class="vine-rows" id="vineRows"></div>
+        <p class="picker-note" id="pickerNote"></p>
+
+        <div class="request" style="margin-top:clamp(3.5rem,7vw,5rem);">
+          <div id="adoptionIntro">
+            <span class="eyebrow">Adopția</span>
+            <h2>Devino <em>nașul ei.</em></h2>
+            <p class="request-note">Adopția e un gest simbolic: vița rămâne în via familiei, în grija noastră. Tu îi dai un nume și îi urmărești povestea un sezon întreg.</p>
+            <div class="chosen" id="chosenVine"><strong>Nicio viță aleasă</strong>Alege o viță liberă de pe hartă.</div>
+          </div>
+          <form id="adoptionForm" novalidate aria-label="Formular de adopție a unei vițe">
+            <div class="form-row">
+              <div class="field">
+                <label for="adoptName">Numele tău *</label>
+                <input id="adoptName" name="name" type="text" maxlength="120" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="adoptEmail">Email *</label>
+                <input id="adoptEmail" name="email" type="email" maxlength="160" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="adoptVineName">Numele viței <small>(opțional)</small></label>
+              <input id="adoptVineName" name="vineName" type="text" maxlength="60" placeholder="ex: Leana, Speranța, Bunicul Ion" />
+            </div>
+            <div class="field">
+              <label for="adoptMessage">Un gând pentru vița ta <small>(opțional)</small></label>
+              <textarea id="adoptMessage" name="message" maxlength="1500" placeholder="De ce ai ales-o? Ce îți dorești pentru ea?"></textarea>
+            </div>
+            <label class="consent-field" for="adoptConsent">
+              <input id="adoptConsent" name="consent" type="checkbox" required />
+              <span>Sunt de acord ca LISANDRU să-mi trimită pe email poze și vești despre vița mea. Datele nu sunt folosite în alt scop și pot cere oricând ștergerea lor.</span>
+            </label>
+            <div><button class="btn" type="submit" id="adoptSubmit" disabled>Alege mai întâi o viță</button></div>
+            <p class="feedback" id="adoptFeedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="certificate-wrap" id="adoptionResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPE -->
+    <section class="block" id="etape">
+      <div class="container">
+        <span class="eyebrow">Anul viticol</span>
+        <h2>Ce vei vedea <em>în vie.</em></h2>
+        <p class="lead">Fiecare etapă are rostul ei și se desfășoară în ritmul anotimpurilor. La momentele marcate primești vești și poze cu vița ta.</p>
+
+        <div class="timeline">
+          <div class="stage" data-months="0,1">
+            <div class="when">Ian – Feb</div>
+            <div>
+              <h3>Tăierile în uscat</h3>
+              <p>Alegem coardele care vor purta rodul și stabilim încărcătura butucului. Aici se decide calitatea întregului an.</p>
+              <span class="you">Prima poză cu vița ta</span>
+            </div>
+          </div>
+          <div class="stage" data-months="2,3">
+            <div class="when">Mar – Apr</div>
+            <div>
+              <h3>Legatul coardelor &amp; dezmuguritul</h3>
+              <p>Coardele sunt legate pe sârme, iar vița se trezește. Apar primii muguri.</p>
+              <span class="you">Primii muguri</span>
+            </div>
+          </div>
+          <div class="stage" data-months="4,5">
+            <div class="when">Mai – Iun</div>
+            <div>
+              <h3>Lucrările în verde &amp; înflorirea</h3>
+              <p>Plivim lăstarii de prisos, legăm în verde și urmărim înflorirea, momentul în care se formează viitoarele boabe.</p>
+              <span class="you">Vița în floare</span>
+            </div>
+          </div>
+          <div class="stage" data-months="6">
+            <div class="when">Iulie</div>
+            <div>
+              <h3>Copilit, cârnit &amp; îngrijire</h3>
+              <p>Aerisim butucul, dirijăm seva către ciorchini și protejăm vița de boli, cu intervenții cât mai blânde.</p>
+            </div>
+          </div>
+          <div class="stage" data-months="7">
+            <div class="when">August</div>
+            <div>
+              <h3>Pârga</h3>
+              <p>Boabele își schimbă culoarea și încep să adune zahăr. Măsurăm, gustăm și stabilim momentul culesului.</p>
+              <span class="you">Primii struguri colorați</span>
+            </div>
+          </div>
+          <div class="stage harvest" data-months="8">
+            <div class="when">Septembrie</div>
+            <div>
+              <h3>Culesul</h3>
+              <p>Strugurii ajunși la maturitate sunt culeși manual și duși direct în pivniță.</p>
+              <span class="you">Ziua culesului viței tale</span>
+            </div>
+          </div>
+          <div class="stage" data-months="9,10">
+            <div class="when">Oct – Nov</div>
+            <div>
+              <h3>Fermentare &amp; presare</h3>
+              <p>Mustul fermentează pe boabe, își ia culoarea și structura, apoi vinul tânăr este separat și pus la odihnă.</p>
+            </div>
+          </div>
+          <div class="stage" data-months="11">
+            <div class="when">Decembrie</div>
+            <div>
+              <h3>Repausul de iarnă</h3>
+              <p>Frunzele au căzut, vița se odihnește, iar vinul se limpezește în pivniță. Se încheie un an și se pregătește următorul.</p>
+              <span class="you">Rămas-bun de sezon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block">
+      <div class="container">
+        <span class="eyebrow">Întrebări</span>
+        <h2>Ce e bine <em>să știi.</em></h2>
+        <div class="faq">
+          <details>
+            <summary>Vița există cu adevărat?</summary>
+            <p>Da. Fiecare număr de pe hartă corespunde unei vițe reale din via familiei de la Izvor, Dolj. Pozele pe care le primești sunt chiar cu vița ta.</p>
+          </details>
+          <details>
+            <summary>Ce presupune adopția?</summary>
+            <p>Doar curiozitatea ta. E un gest simbolic: vița rămâne în via familiei, îngrijită de noi, iar tu îi dai un nume și îi urmărești povestea.</p>
+          </details>
+          <details>
+            <summary>Cât durează?</summary>
+            <p>Un sezon viticol: din iarnă, de la tăieri, până la cules și la odihna de după. La final te întrebăm dacă vrei să rămâi alături de vița ta și în anul următor.</p>
+          </details>
+          <details>
+            <summary>Ce se întâmplă cu datele mele?</summary>
+            <p>Folosim numele și emailul doar ca să-ți trimitem vești și poze despre vița ta. Nu le dăm nimănui și poți cere oricând ștergerea lor.</p>
+          </details>
+          <details>
+            <summary>Unde pot vedea imagini din vie?</summary>
+            <p>În <a href="galerie.html">galeria foto</a> găsești imagini din vie și din colecția LISANDRU.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const { totalVines, vineSeasonYear, supabase: supabaseConfig } = window.siteConfig;
+    const db = window.supabase ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.key) : null;
+    const VINES_PER_ROW = 10;
+    const MY_VINES_KEY = 'lisandru-vitele-mele';
+    const $ = id => document.getElementById(id);
+    const pad = n => String(n).padStart(3, '0');
+    const rowOf = n => Math.ceil(n / VINES_PER_ROW);
+    const LEAF_SVG = '<svg viewBox="0 0 26 34" fill="none" aria-hidden="true"><path d="M13 33V17" stroke="currentColor" stroke-width="1.2"/><path d="M13 19c-4.5 0-8-3-8.5-8 5 0 8.5 3 8.5 8zM13 16c0-5 3.5-8.5 8.5-8.5 0 5-3.5 8.5-8.5 8.5z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity=".18"/><path d="M13 9c0-3 1-5 3-7" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+    document.querySelectorAll('[data-total-vines]').forEach(el => { el.textContent = totalVines; });
+    document.querySelectorAll('[data-vine-season]').forEach(el => { el.textContent = vineSeasonYear; });
+
+    // ---- Etapa curentă din vie ----
+    const month = new Date().getMonth();
+    document.querySelectorAll('.stage').forEach(stage => {
+      if (stage.dataset.months.split(',').map(Number).includes(month)) {
+        stage.classList.add('now');
+        $('nowStage').textContent = stage.querySelector('h3').textContent;
+      }
+    });
+
+    // ---- Vițele mele (salvate în browser) ----
+    function readMyVines() {
+      try { return JSON.parse(localStorage.getItem(MY_VINES_KEY) || '[]').filter(v => v.sezon === vineSeasonYear); }
+      catch (e) { return []; }
+    }
+    function saveMyVine(record) {
+      try {
+        const all = JSON.parse(localStorage.getItem(MY_VINES_KEY) || '[]').filter(v => !(v.vita === record.vita && v.sezon === record.sezon));
+        all.push(record);
+        localStorage.setItem(MY_VINES_KEY, JSON.stringify(all));
+      } catch (e) { /* stocare indisponibilă */ }
+    }
+
+    const adopted = new Set();
+    const mine = new Map(readMyVines().map(v => [v.vita, v]));
+    let selectedVine = null;
+
+    function renderVines() {
+      const rows = $('vineRows');
+      rows.innerHTML = '';
+      for (let row = 1; row <= Math.ceil(totalVines / VINES_PER_ROW); row += 1) {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'vine-row';
+        rowEl.innerHTML = `<span class="row-label">Rândul ${row}</span><div class="row-vines"></div>`;
+        const holder = rowEl.querySelector('.row-vines');
+        for (let n = (row - 1) * VINES_PER_ROW + 1; n <= Math.min(row * VINES_PER_ROW, totalVines); n += 1) {
+          const vine = document.createElement('button');
+          vine.type = 'button';
+          vine.className = 'vine';
+          vine.dataset.vine = n;
+          vine.innerHTML = `${LEAF_SVG}<span>${pad(n)}</span>`;
+          vine.addEventListener('click', () => selectVine(n));
+          holder.appendChild(vine);
+        }
+        rows.appendChild(rowEl);
+      }
+      updateVineStates();
+    }
+
+    function updateVineStates() {
+      document.querySelectorAll('.vine').forEach(vine => {
+        const n = Number(vine.dataset.vine);
+        const isMine = mine.has(n);
+        const isTaken = adopted.has(n) || isMine;
+        vine.disabled = isTaken && !isMine;
+        vine.classList.toggle('mine', isMine);
+        vine.classList.toggle('selected', n === selectedVine);
+        vine.setAttribute('aria-pressed', String(n === selectedVine));
+        const state = isMine ? 'vița ta' : isTaken ? 'adoptată' : 'liberă';
+        vine.setAttribute('aria-label', `Vița ${pad(n)}, rândul ${rowOf(n)}, ${state}`);
+      });
+      const taken = new Set([...adopted, ...mine.keys()]);
+      $('adoptedCount').textContent = taken.size;
+      $('freeCount').textContent = Math.max(totalVines - taken.size, 0);
+    }
+
+    function selectVine(n) {
+      if (mine.has(n)) { showCertificate(mine.get(n)); return; }
+      if (adopted.has(n)) return;
+      selectedVine = n;
+      $('adoptionResult').hidden = true;
+      $('adoptionForm').hidden = false;
+      $('adoptionIntro').hidden = false;
+      $('chosenVine').innerHTML = `<strong>Vița nr. ${pad(n)}</strong>Rândul ${rowOf(n)} · Via familiei, Izvor`;
+      $('adoptSubmit').disabled = false;
+      $('adoptSubmit').textContent = `Adoptă vița nr. ${pad(n)}`;
+      $('adoptFeedback').textContent = '';
+      updateVineStates();
+      if (window.matchMedia('(max-width: 960px)').matches) {
+        $('chosenVine').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function showCertificate(record) {
+      const result = $('adoptionResult');
+      result.innerHTML = `
+        <div class="certificate">
+          <div class="c-seal" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4C14 11 12 16 12 22a8 8 0 0016 0c0-6-2-11-8-18zM20 30v7M14 37h12" stroke="#f3ead6" stroke-width="1.6"/></svg></div>
+          <div class="c-brand">LISANDRU</div>
+          <div class="c-sub">DeColecție</div>
+          <div class="c-title">Certificat de adopție</div>
+          <div class="c-vine">Vița nr. ${pad(record.vita)}</div>
+          <div class="c-vine-name"></div>
+          <p class="c-text">Prin acest certificat, vița nr. ${pad(record.vita)} din rândul ${rowOf(record.vita)} al viei familiei LISANDRU este adoptată de <strong class="c-person"></strong> pentru sezonul ${record.sezon}.</p>
+          <div class="c-foot">
+            <span>Izvor · Dolj · Oltenia<br>${formatDate(record.data)}</span>
+            <span class="c-sign">Lisandru<small>Familia Lisandru</small></span>
+          </div>
+        </div>
+        <div class="certificate-actions">
+          <button type="button" class="btn" id="printCertificate">Printează certificatul</button>
+          <a href="#alege" class="btn ghost" id="backToMap">Înapoi la hartă</a>
+        </div>`;
+      result.querySelector('.c-vine-name').textContent = record.numeVita ? `„${record.numeVita}”` : '';
+      result.querySelector('.c-person').textContent = record.nume;
+      result.querySelector('#printCertificate').addEventListener('click', () => window.print());
+      result.querySelector('#backToMap').addEventListener('click', event => {
+        event.preventDefault();
+        result.hidden = true;
+        $('adoptionForm').hidden = false;
+        $('adoptionIntro').hidden = false;
+        $('vineRows').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      $('adoptionForm').hidden = true;
+      $('adoptionIntro').hidden = true;
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetSelection() {
+      selectedVine = null;
+      $('chosenVine').innerHTML = '<strong>Nicio viță aleasă</strong>Alege o viță liberă de pe hartă.';
+      $('adoptSubmit').disabled = true;
+      $('adoptSubmit').textContent = 'Alege mai întâi o viță';
+      updateVineStates();
+    }
+
+    $('adoptionForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const feedback = $('adoptFeedback');
+      if (!selectedVine) { feedback.textContent = 'Alege mai întâi o viță de pe hartă.'; return; }
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(':invalid');
+        feedback.textContent = firstInvalid && firstInvalid.type === 'checkbox'
+          ? 'Bifează acordul ca să-ți putem trimite vești despre vița ta.'
+          : 'Completează numele și o adresă de email validă.';
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+      if (!db) { feedback.textContent = 'Momentan nu ne putem conecta. Încearcă din nou puțin mai târziu.'; return; }
+
+      const data = new FormData(form);
+      const record = {
+        vita: selectedVine,
+        sezon: vineSeasonYear,
+        nume: String(data.get('name') || '').trim(),
+        numeVita: String(data.get('vineName') || '').trim(),
+        data: new Date().toISOString()
+      };
+      const button = $('adoptSubmit');
+      button.disabled = true;
+      feedback.textContent = 'Se înregistrează adopția...';
+      try {
+        const { error } = await db.from('adoptii_vita').insert({
+          vita: record.vita,
+          sezon: record.sezon,
+          nume: record.nume,
+          email: String(data.get('email') || '').trim(),
+          nume_vita: record.numeVita || null,
+          mesaj: String(data.get('message') || '').trim() || null,
+          consimtamant: data.get('consent') === 'on'
+        });
+        if (error) throw error;
+        mine.set(record.vita, record);
+        saveMyVine(record);
+        form.reset();
+        resetSelection();
+        feedback.textContent = '';
+        showCertificate(record);
+      } catch (error) {
+        console.error('Adopția nu a putut fi înregistrată.', error);
+        if (error && error.code === '23505') {
+          adopted.add(selectedVine);
+          resetSelection();
+          feedback.textContent = 'Cineva tocmai a adoptat această viță. Alege te rog alta de pe hartă.';
+        } else if (error && (error.code === 'PGRST205' || error.code === '42P01')) {
+          feedback.textContent = 'Adopțiile se deschid în curând. Revino peste puțin timp.';
+          button.disabled = false;
+        } else {
+          feedback.textContent = 'Nu am reușit să înregistrăm adopția. Încearcă din nou puțin mai târziu.';
+          button.disabled = false;
+        }
+      }
+    });
+
+    async function loadAdopted() {
+      if (!db) return;
+      const { data, error } = await db.rpc('vite_adoptate', { p_sezon: vineSeasonYear });
+      if (error) { console.warn('Lista vițelor adoptate nu este disponibilă.', error); return; }
+      (data || []).forEach(value => adopted.add(Number(typeof value === 'object' ? Object.values(value)[0] : value)));
+      if (selectedVine && adopted.has(selectedVine) && !mine.has(selectedVine)) resetSelection();
+      updateVineStates();
+    }
+
+    renderVines();
+    loadAdopted();
+    if (mine.size) {
+      $('pickerNote').textContent = `Ai adoptat deja ${mine.size === 1 ? 'vița' : 'vițele'} ${[...mine.keys()].map(pad).join(', ')}. Apasă pe ea ca să-ți revezi certificatul.`;
+    }
+  </script>
+</body>
+</html>
