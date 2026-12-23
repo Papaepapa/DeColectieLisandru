@@ -33,6 +33,47 @@
     .contact-list > a:hover { color: #c6a250; }
     .contact-list svg { width: 20px; height: 20px; flex-shrink: 0; color: #c6a250; }
     .contact-list small { display: block; color: #a69b85; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; }
+
+    /* Meniul de sus al paginilor interioare */
+    section[id] { scroll-margin-top: 90px; }
+    header.site-header { position: sticky; top: 0; z-index: 25; gap: 1.5rem; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    header.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(14,13,12,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .site-nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+    .site-nav-links a { position: relative; padding-bottom: 3px; color: #ebe3d3; font: 400 .74rem 'Jost', sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; opacity: .82; transition: opacity .3s, color .3s; }
+    .site-nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: #c6a250; transition: width .35s ease; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { opacity: 1; color: #c6a250; }
+    .site-nav-links a:hover::after, .site-nav-links a[aria-current="page"]::after { width: 100%; }
+    .site-nav-links a.site-nav-cta { padding: .6rem 1.3rem; border: 1px solid #c6a250; color: #c6a250; opacity: 1; }
+    .site-nav-links a.site-nav-cta::after { display: none; }
+    .site-nav-links a.site-nav-cta:hover, .site-nav-links a.site-nav-cta[aria-current="page"] { background: #c6a250; color: #0e0d0c; }
+    .site-nav-toggle { display: none; flex-direction: column; gap: 6px; padding: 6px; border: 0; background: none; cursor: pointer; }
+    .site-nav-toggle span { width: 26px; height: 2px; background: #f5f0e6; transition: .35s; }
+    .site-nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .site-nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .site-nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    @media (max-width: 1180px) {
+      .site-nav-links { position: fixed; inset: 0 0 0 auto; z-index: 1; width: min(78vw, 320px); height: 100vh; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.8rem; padding: 3rem 2.4rem; border-left: 1px solid rgba(198,162,80,.22); background: rgba(12,11,9,.98); transform: translateX(100%); transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+      .site-nav-links.open { transform: translateX(0); }
+      .site-nav-links a { font-size: 1rem; }
+      .site-nav-toggle { display: flex; position: relative; z-index: 2; }
+      body.nav-open { overflow: hidden; }
+    }
+
+    /* Distribuie */
+    .share-fab { position: fixed; right: clamp(.9rem,2.5vw,1.6rem); bottom: clamp(.9rem,2.5vw,1.6rem); z-index: 20; font-family: 'Jost', system-ui, sans-serif; }
+    .share-toggle { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: .7rem 1.15rem; border: 1px solid rgba(198,162,80,.6); border-radius: 999px; background: rgba(14,13,12,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #f5f0e6; font: 500 .68rem 'Jost', sans-serif; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: border-color .25s, color .25s; }
+    .share-toggle:hover, .share-toggle:focus-visible, .share-fab.open .share-toggle { border-color: #c6a250; color: #c6a250; outline: none; }
+    .share-toggle svg { width: 16px; height: 16px; }
+    .share-panel { position: absolute; right: 0; bottom: calc(100% + .7rem); display: grid; gap: .35rem; width: 236px; padding: .6rem; border: 1px solid rgba(198,162,80,.35); border-radius: 18px; background: rgba(20,18,14,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s, transform .25s; }
+    .share-fab.open .share-panel { opacity: 1; pointer-events: auto; transform: none; }
+    .share-panel p { padding: .3rem .5rem .4rem; color: #a69b85; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+    .share-item { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .6rem .65rem; border: 0; border-radius: 12px; background: transparent; color: #ebe3d3; font: 400 .9rem 'Jost', sans-serif; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
+    .share-item:hover, .share-item:focus-visible { background: rgba(198,162,80,.12); color: #c6a250; outline: none; }
+    .share-item svg { width: 20px; height: 20px; flex-shrink: 0; color: #c6a250; }
+    .share-toast { position: absolute; right: 0; bottom: calc(100% + .7rem); width: max-content; max-width: min(300px, 80vw); padding: .6rem .9rem; border: 1px solid rgba(198,162,80,.45); border-radius: 12px; background: rgba(14,13,12,.95); color: #ebe3d3; font-size: .8rem; line-height: 1.45; opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+    .share-toast.show { opacity: 1; transform: none; }
+    body.modal-open .share-fab, body.lightbox-open .share-fab, body.nav-open .share-fab { display: none; }
+    @media print { .share-fab { display: none !important; } }
   `;
   document.head.appendChild(style);
 
@@ -105,9 +146,114 @@
     });
   }
 
+  function setupSiteNav() {
+    const toggle = document.querySelector('.site-nav-toggle');
+    const links = document.querySelector('.site-nav-links');
+    if (!toggle || !links) return;
+    const page = location.pathname.split('/').pop() || 'index.html';
+    links.querySelectorAll('a').forEach(a => {
+      if (a.getAttribute('href') === page) a.setAttribute('aria-current', 'page');
+    });
+    const setOpen = open => {
+      toggle.classList.toggle('open', open);
+      links.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && links.classList.contains('open')) setOpen(false); });
+  }
+
+  const SHARE_ICONS = {
+    share: '<path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    facebook: ICONS.facebook,
+    instagram: ICONS.instagram,
+    tiktok: '<path d="M13.5 3v11.5a3.5 3.5 0 11-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 3c.4 2.6 2.4 4.6 5 4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    link: '<path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1 1M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+  };
+
+  function setupShare() {
+    const fab = document.createElement('div');
+    fab.className = 'share-fab';
+    const item = (key, label) => `<button type="button" class="share-item" data-share="${key}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${SHARE_ICONS[key]}</svg>${label}</button>`;
+    fab.innerHTML = `
+      <div class="share-panel" id="sharePanel" role="menu" aria-label="Distribuie site-ul">
+        <p>Distribuie povestea</p>
+        ${item('facebook', 'Facebook')}${item('instagram', 'Instagram')}${item('tiktok', 'TikTok')}${item('link', 'Copiază linkul')}
+      </div>
+      <div class="share-toast" role="status" aria-live="polite"></div>
+      <button type="button" class="share-toggle" aria-expanded="false" aria-controls="sharePanel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${SHARE_ICONS.share}</svg>Distribuie</button>`;
+    document.body.appendChild(fab);
+
+    const toggle = fab.querySelector('.share-toggle');
+    const toast = fab.querySelector('.share-toast');
+    const setOpen = open => { fab.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    let toastTimer = null;
+    const showToast = text => {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+    };
+    const shareData = () => ({
+      url: location.href,
+      title: document.title,
+      text: 'LISANDRU DeColecție – povestea unei vii de familie din Izvor, Dolj. 100 de sticle, 100 de povești.'
+    });
+    const copyLink = async url => {
+      try { await navigator.clipboard.writeText(url); return true; }
+      catch (e) {
+        const field = document.createElement('textarea');
+        field.value = url; field.setAttribute('readonly', ''); field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.appendChild(field); field.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        field.remove();
+        return ok;
+      }
+    };
+    // Instagram și TikTok nu permit distribuirea unui link direct din browser:
+    // pe telefon deschidem meniul nativ de distribuire, altfel copiem linkul.
+    const shareToApp = async (appName, appUrl) => {
+      const data = shareData();
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      if (isTouch && navigator.share) {
+        try { await navigator.share(data); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      const copied = await copyLink(data.url);
+      showToast(copied
+        ? `Linkul a fost copiat. Lipește-l în ${appName}, într-o postare, story sau în bio.`
+        : `Copiază linkul din bara de adrese și lipește-l în ${appName}.`);
+      window.open(appUrl, '_blank', 'noopener');
+    };
+
+    toggle.addEventListener('click', () => setOpen(!fab.classList.contains('open')));
+    fab.querySelectorAll('.share-item').forEach(button => {
+      button.addEventListener('click', async () => {
+        const data = shareData();
+        setOpen(false);
+        if (button.dataset.share === 'facebook') {
+          window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(data.url)}`, '_blank', 'noopener,width=640,height=560');
+        } else if (button.dataset.share === 'instagram') {
+          shareToApp('Instagram', 'https://www.instagram.com/');
+        } else if (button.dataset.share === 'tiktok') {
+          shareToApp('TikTok', 'https://www.tiktok.com/');
+        } else {
+          showToast(await copyLink(data.url) ? 'Linkul a fost copiat.' : 'Copiază linkul din bara de adrese.');
+        }
+      });
+    });
+    document.addEventListener('click', event => { if (!fab.contains(event.target)) setOpen(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && fab.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     renderContacts();
+    setupSiteNav();
+    setupShare();
     if (!ageConfirmed) showAgeGate();
   });
 })();
