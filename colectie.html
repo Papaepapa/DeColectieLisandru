@@ -41,7 +41,7 @@
     .back-link { display: inline-flex; align-items: center; gap: .65rem; color: var(--muted); font-size: .7rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: color .25s; }
     .back-link:hover { color: var(--gold); }
     .back-link svg { width: 16px; height: 16px; }
-    main { position: relative; z-index: 1; }
+    main { position: relative; z-index: 1; overflow-x: clip; }
     .collection { padding-block: clamp(4rem,8vw,7rem); }
     .picker-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
     .eyebrow { display: inline-block; position: relative; margin-bottom: 1.2rem; padding-left: 3.4rem; color: var(--gold); font-size: .7rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; }
@@ -88,6 +88,12 @@
     .bottle-tooltip img { display: block; width: 100%; height: 160px; margin-bottom: .6rem; border: 1px solid rgba(198,162,80,.38); background: #0f0e0b; object-fit: cover; object-position: top; }
     .bottle-tooltip small { display: block; color: var(--muted); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; }
     .bottle-tooltip em { display: block; margin-top: .25rem; color: var(--gold); font: italic 400 .9rem/1.35 'Cormorant Garamond', serif; letter-spacing: .02em; }
+    @media (min-width: 901px) {
+      .bottle-option:nth-child(10n) .bottle-tooltip, .bottle-option:nth-child(10n-1) .bottle-tooltip { left: auto; right: 0; transform: translate(0, calc(-100% - .25rem)); }
+      .bottle-option:nth-child(10n):hover .bottle-tooltip, .bottle-option:nth-child(10n-1):hover .bottle-tooltip,
+      .bottle-option:nth-child(10n):focus-visible .bottle-tooltip, .bottle-option:nth-child(10n-1):focus-visible .bottle-tooltip { transform: translate(0, calc(-100% - .55rem)); }
+      .bottle-option:nth-child(10n) .bottle-tooltip::after, .bottle-option:nth-child(10n-1) .bottle-tooltip::after { left: auto; right: 2.2rem; }
+    }
 
     /* Carusel spațial */
     .showcase { position: relative; margin: 0 0 clamp(3.5rem,7vw,5.5rem); padding: clamp(1.5rem,3vw,2.2rem) 0 1.4rem; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(ellipse 80% 70% at 50% 35%, rgba(120,84,48,.32), transparent 70%), linear-gradient(180deg, #1f1a13 0%, #12100c 100%); isolation: isolate; }
@@ -170,7 +176,10 @@
     .like-btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 50px; padding: .8rem 1.4rem; border: 1px solid var(--wine); background: transparent; color: var(--ivory); font-size: .74rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .25s, transform .2s; }
     .like-btn:hover { background: rgba(168,52,79,.18); }
     .like-btn svg { width: 18px; height: 18px; color: var(--wine); transition: transform .3s; }
-    .like-btn.liked { background: var(--wine); border-color: var(--wine); cursor: default; }
+    .like-btn.liked { background: var(--wine); border-color: var(--wine); }
+    .like-btn.liked:hover { background: #8e2a44; }
+    .like-undo { padding: 0; border: 0; border-bottom: 1px solid rgba(166,155,133,.5); background: none; color: var(--muted); font-size: .72rem; cursor: pointer; transition: color .25s, border-color .25s; }
+    .like-undo:hover, .like-undo:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
     .like-btn.liked svg { color: var(--ivory); }
     .like-btn.pop svg { animation: pop .5s ease; }
     @keyframes pop { 30% { transform: scale(1.5); } 60% { transform: scale(.9); } }
@@ -241,7 +250,19 @@
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3C14 10 12 15 12 21a8 8 0 0016 0c0-6-2-11-8-18zM20 29v8M14 37h12" stroke="#C6A250" stroke-width="1.3"/></svg>
       <span>LISANDRU<small>DeColecție</small></span>
     </a>
-    <a href="index.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.6"/></svg><span>Înapoi la poveste</span></a>
+    <nav aria-label="Meniu principal">
+      <ul class="site-nav-links" id="siteNavLinks">
+        <li><a href="index.html#poveste">Povestea</a></li>
+        <li><a href="index.html#vinul">Vinul</a></li>
+        <li><a href="soiuri.html">Soiurile</a></li>
+        <li><a href="via-familiei.html">Adoptă o viță</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="ziua1.html">Recolta</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="colectie.html" class="site-nav-cta">Explorează colecția</a></li>
+      </ul>
+      <button class="site-nav-toggle" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="siteNavLinks"><span></span><span></span><span></span></button>
+    </nav>
   </header>
 
   <main>
@@ -342,6 +363,7 @@
               <span id="likeLabel">Îmi place</span>
             </button>
             <span class="like-count" id="likeCount"></span>
+            <button class="like-undo" id="likeUndo" type="button" hidden>Retrage aprecierea</button>
           </div>
 
           <div class="story-request" id="storyRequest">
@@ -389,6 +411,18 @@
     const mysteryImage = window.bottleMysteryImage;
     const db = window.supabase ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.key) : null;
     const LIKES_KEY = 'lisandru-sticle-apreciate';
+    const VISITOR_KEY = 'lisandru-vizitator';
+    const visitorId = (() => {
+      try {
+        let id = localStorage.getItem(VISITOR_KEY);
+        if (!id) {
+          id = window.crypto && crypto.randomUUID ? crypto.randomUUID()
+            : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+          localStorage.setItem(VISITOR_KEY, id);
+        }
+        return id;
+      } catch (e) { return null; }
+    })();
     const REQUESTS_KEY = 'lisandru-povesti-cerute';
     const pad = n => String(n).padStart(3, '0');
     const $ = id => document.getElementById(id);
@@ -474,8 +508,10 @@
       const isLiked = liked.has(currentBottle);
       $('likeBtn').classList.toggle('liked', isLiked);
       $('likeBtn').setAttribute('aria-pressed', String(isLiked));
+      $('likeBtn').title = isLiked ? 'Apasă din nou ca să retragi aprecierea' : '';
       $('likeLabel').textContent = isLiked ? 'Îți place' : 'Îmi place';
       $('likeCount').textContent = likeText(currentBottle);
+      $('likeUndo').hidden = !isLiked;
     }
 
     function updateStoryRequest() {
@@ -560,11 +596,29 @@
       updateGridLikes();
       updateCarouselTools();
       if (!db) return;
-      const { error } = await db.from('aprecieri').insert({ sticla: number });
+      let { error } = await db.from('aprecieri').insert({ sticla: number, vizitator: visitorId });
+      if (error && error.code === 'PGRST204') ({ error } = await db.from('aprecieri').insert({ sticla: number }));
       if (error) console.warn('Aprecierea nu a putut fi salvată în baza de date.', error);
     }
 
-    $('likeBtn').addEventListener('click', () => likeBottle(currentBottle));
+    async function unlikeBottle(number) {
+      if (!liked.has(number)) return;
+      liked.delete(number);
+      writeSet(LIKES_KEY, liked);
+      likeCounts.set(number, Math.max((likeCounts.get(number) || 0) - 1, 0));
+      if (currentBottle === number) updateLikeUi();
+      updateGridLikes();
+      updateCarouselTools();
+      applyFilter();
+      if (!db) return;
+      const { error } = await db.rpc('retrage_apreciere', { p_sticla: number, p_vizitator: visitorId });
+      if (error) console.warn('Aprecierea nu a putut fi retrasă din baza de date.', error);
+    }
+
+    const toggleLike = number => (liked.has(number) ? unlikeBottle(number) : likeBottle(number));
+
+    $('likeBtn').addEventListener('click', () => toggleLike(currentBottle));
+    $('likeUndo').addEventListener('click', () => unlikeBottle(currentBottle));
 
     $('storyForm').addEventListener('submit', async event => {
       event.preventDefault();
@@ -744,7 +798,7 @@
     $('toolInfo').addEventListener('click', () => openBottleModal(slides[active].number));
     $('toolLike').addEventListener('click', () => {
       const number = slides[active].number;
-      if (liked.has(number)) { showToast('Ți-a plăcut deja ♥'); return; }
+      if (liked.has(number)) { unlikeBottle(number); showToast('Apreciere retrasă'); return; }
       likeBottle(number);
       showToast('Mulțumim! ♥');
     });
