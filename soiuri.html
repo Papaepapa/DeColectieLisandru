@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Soiurile de viță din care se naște vinul LISANDRU: Ananas, Moțată, Cârlan, O mie unu, Novă, Sălbatică, Nioc, Țâța oii și altele, din via familiei de la Izvor, Dolj." />
+  <title>Soiurile viei · LISANDRU DeColecție</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0e0d0c;
+      --black-soft: #17150f;
+      --cream: #ebe3d3;
+      --ivory: #f5f0e6;
+      --gold: #c6a250;
+      --gold-soft: #d8be82;
+      --muted: #a69b85;
+      --wine: #7a1f33;
+      --leaf: #7f8f4e;
+      --line: rgba(198,162,80,.22);
+    }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: var(--black); color: var(--cream); font: 300 16px/1.7 'Jost', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--gold); color: var(--black); }
+    .container { width: min(1180px, 90%); margin-inline: auto; }
+    .site-header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; min-height: 92px; padding-inline: clamp(1.2rem,5vw,3.4rem); border-bottom: 1px solid var(--line); background: rgba(14,13,12,.82); backdrop-filter: blur(14px); }
+    .brand { display: flex; align-items: center; gap: .7rem; font: 400 1.25rem 'Playfair Display', serif; letter-spacing: .28em; color: var(--ivory); text-transform: uppercase; }
+    .brand svg { width: 30px; height: 30px; }
+    .brand small { display: block; margin-top: .1rem; color: var(--gold); font: 500 .5rem 'Jost', sans-serif; letter-spacing: .4em; }
+    .back-link { display: inline-flex; align-items: center; gap: .65rem; color: var(--muted); font-size: .7rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: color .25s; }
+    .back-link:hover { color: var(--gold); }
+    .back-link svg { width: 16px; height: 16px; }
+
+    .eyebrow { display: inline-block; position: relative; margin-bottom: 1.2rem; padding-left: 3.4rem; color: var(--gold); font-size: .7rem; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; position: absolute; left: 0; top: 50%; width: 2.6rem; height: 1px; background: var(--gold); }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.1; }
+    h1 { max-width: 13ch; color: var(--ivory); font-size: clamp(2.8rem,7vw,5.2rem); }
+    h2 { color: var(--ivory); font-size: clamp(2.1rem,5vw,3.4rem); }
+    h1 em, h2 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; }
+    .lead { max-width: 58ch; margin-top: 1.4rem; color: var(--muted); font-size: 1.08rem; }
+    .lead strong { color: var(--cream); font-weight: 400; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 54px; padding: 1rem 1.9rem; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: background .25s, color .25s; }
+    .btn:hover { background: transparent; color: var(--gold); }
+    .btn.ghost { background: transparent; color: var(--gold); }
+    .btn.ghost:hover { background: var(--gold); color: var(--black); }
+    .btn svg { width: 14px; height: 14px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding-block: clamp(5rem,11vw,9rem); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,13,12,.97) 0%, rgba(14,13,12,.82) 50%, rgba(14,13,12,.45) 100%), url('img/via-izvor.webp') center 60% / cover no-repeat; }
+    .hero .container { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
+    .hero-count { padding-left: 2rem; border-left: 1px solid var(--line); }
+    .hero-count strong { display: block; color: var(--gold); font: 400 3.4rem/1 'Playfair Display', serif; }
+    .hero-count span { display: block; margin-top: .5rem; color: var(--muted); font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; }
+
+    /* Soiuri */
+    .varieties { padding-block: clamp(4rem,8vw,7rem); background: var(--black-soft); }
+    .variety-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; margin-top: 3rem; }
+    .variety { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 2rem 1.7rem 1.8rem; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(28,26,21,.7), rgba(14,13,12,.4)); transition: transform .4s cubic-bezier(.2,.7,.3,1), border-color .4s; }
+    .variety:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .variety::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(198,162,80,.12), transparent 70%); pointer-events: none; }
+    .variety .idx { color: var(--gold); font: 400 .82rem 'Playfair Display', serif; letter-spacing: .18em; }
+    .variety svg { width: 54px; height: 70px; margin: 1.2rem 0 1rem; color: var(--gold); transition: transform .5s ease; }
+    .variety:hover svg { transform: rotate(-6deg) scale(1.06); }
+    .variety h3 { color: var(--ivory); font-size: 1.75rem; }
+    .variety p { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
+    .variety.more { border-style: dashed; justify-content: center; }
+    .variety.more h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); font-size: 2rem; }
+
+    /* De ce */
+    .why { padding-block: clamp(4rem,8vw,7rem); }
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.8rem; }
+    .why-item { padding: 1.8rem; border-top: 1px solid var(--gold); }
+    .why-item span { color: var(--gold); font: 400 1.1rem 'Playfair Display', serif; }
+    .why-item h3 { margin-top: 1rem; color: var(--ivory); font-size: 1.4rem; }
+    .why-item p { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+    .quote { max-width: 26ch; margin: clamp(4rem,8vw,6rem) auto 0; color: var(--ivory); font: italic 400 clamp(1.7rem,3.5vw,2.4rem)/1.35 'Cormorant Garamond', serif; text-align: center; }
+    .quote em { color: var(--gold); }
+    .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+
+    footer { padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .72rem; }
+
+    @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .site-header { min-height: 76px; } .brand { font-size: .95rem; } .brand svg { display: none; } .back-link span { display: none; }
+      .hero-count { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="LISANDRU DeColecție - pagina principală">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3C14 10 12 15 12 21a8 8 0 0016 0c0-6-2-11-8-18zM20 29v8M14 37h12" stroke="#C6A250" stroke-width="1.3"/></svg>
+      <span>LISANDRU<small>DeColecție</small></span>
+    </a>
+    <nav aria-label="Meniu principal">
+      <ul class="site-nav-links" id="siteNavLinks">
+        <li><a href="index.html#poveste">Povestea</a></li>
+        <li><a href="index.html#vinul">Vinul</a></li>
+        <li><a href="soiuri.html">Soiurile</a></li>
+        <li><a href="via-familiei.html">Adoptă o viță</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="ziua1.html">Recolta</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="colectie.html" class="site-nav-cta">Explorează colecția</a></li>
+      </ul>
+      <button class="site-nav-toggle" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="siteNavLinks"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Soiurile viei · Izvor, Dolj</span>
+          <h1>Un vin din mai multe <em>rădăcini.</em></h1>
+          <p class="lead">Vinul LISANDRU nu vine dintr-un singur soi de catalog. Se naște din <strong>soiurile care cresc în via familiei</strong>, cu nume pe care le știi mai degrabă din graiul satului decât din cărți.</p>
+        </div>
+        <div class="hero-count">
+          <strong id="varietyCount">8</strong>
+          <span>soiuri numite · și altele</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="varieties">
+      <div class="container">
+        <span class="eyebrow">Din via familiei</span>
+        <h2>Pe nume, <em>rând cu rând.</em></h2>
+        <div class="variety-grid" id="varietyGrid"></div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container">
+        <span class="eyebrow">De ce un amestec</span>
+        <h2>Nu un soi. <em>O vie întreagă.</em></h2>
+        <div class="why-grid">
+          <article class="why-item"><span>01</span><h3>Din via familiei</h3><p>Soiurile nu au fost alese dintr-un catalog. Sunt cele pe care via de la Izvor le are de la noi, din familie.</p></article>
+          <article class="why-item"><span>02</span><h3>Fiecare aduce ceva</h3><p>Unul aroma, altul culoarea, altul prospețimea. Împreună dau un vin care nu seamănă cu altele.</p></article>
+          <article class="why-item"><span>03</span><h3>Nu se repetă</h3><p>Fiecare soi rodește altfel de la un an la altul. De aceea fiecare recoltă are amprenta ei.</p></article>
+        </div>
+        <p class="quote">Nu am căutat un soi celebru. <em>Am păstrat via așa cum ne-a fost lăsată.</em></p>
+        <div class="cta">
+          <a href="colectie.html" class="btn">Explorează colecția
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+          <a href="via-familiei.html" class="btn ghost">Adoptă o viță</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span data-year></span> LISANDRU DeColecție · Izvor, Dolj · Consumul excesiv de alcool dăunează grav sănătății. Consumul de alcool este interzis minorilor.</footer>
+
+  <script src="soiuri.js"></script>
+  <script>
+    const GRAPE_SVG = '<svg viewBox="0 0 54 70" fill="none" aria-hidden="true"><path d="M27 12c0-5 3-9 8-10" stroke="#7f8f4e" stroke-width="1.6"/><path d="M27 12c-6-5-14-4-17 1 6 3 12 3 17-1z" stroke="#7f8f4e" stroke-width="1.4" fill="#7f8f4e" fill-opacity=".2"/><g stroke="currentColor" stroke-width="1.3" fill="#7a1f33" fill-opacity=".35"><circle cx="27" cy="21" r="6"/><circle cx="18" cy="27" r="6"/><circle cx="36" cy="27" r="6"/><circle cx="23" cy="36" r="6"/><circle cx="32" cy="36" r="6"/><circle cx="14" cy="38" r="5.5"/><circle cx="40" cy="38" r="5.5"/><circle cx="27" cy="46" r="6"/><circle cx="20" cy="54" r="5.5"/><circle cx="34" cy="54" r="5.5"/><circle cx="27" cy="62" r="5"/></g></svg>';
+    const varieties = window.grapeVarieties;
+    const grid = document.getElementById('varietyGrid');
+    document.getElementById('varietyCount').textContent = varieties.length;
+    varieties.forEach((variety, index) => {
+      const card = document.createElement('article');
+      card.className = 'variety';
+      card.innerHTML = `<span class="idx">${String(index + 1).padStart(2, '0')}</span>${GRAPE_SVG}<h3></h3><p></p>`;
+      card.querySelector('h3').textContent = variety.name;
+      card.querySelector('p').textContent = variety.text;
+      grid.appendChild(card);
+    });
+    const more = document.createElement('article');
+    more.className = 'variety more';
+    more.innerHTML = '<h3>și altele…</h3><p>Printre rânduri se mai ascund vițe ale căror nume s-au pierdut în timp. Le descoperim pe rând, odată cu tine.</p>';
+    grid.appendChild(more);
+  </script>
+</body>
+</html>
