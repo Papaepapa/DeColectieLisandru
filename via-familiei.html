@@ -142,6 +142,50 @@
     .consent-field input { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .25rem; accent-color: var(--gold); }
     .feedback { min-height: 1.4em; color: var(--gold); font-size: .82rem; }
 
+    /* Evenimente în vie */
+    .join-link { display: inline-block; margin: .7rem 0 0 .6rem; padding-bottom: 2px; border-bottom: 1px solid var(--gold); color: var(--gold); font-size: .66rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; transition: color .25s, border-color .25s; }
+    .join-link:hover { color: var(--ivory); border-color: var(--ivory); }
+    .stage .you + .join-link { margin-left: .9rem; }
+    .stage p + .join-link { margin-left: 0; }
+    .events-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(2rem,5vw,4rem); align-items: start; margin-top: 2.8rem; }
+    .event-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin: 0 0 .4rem; padding: 0; border: 0; }
+    .event-picks legend { margin-bottom: .8rem; color: var(--cream); font-size: .76rem; }
+    .event-pick { position: relative; cursor: pointer; }
+    .event-pick:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+    .event-pick input { position: absolute; opacity: 0; pointer-events: none; }
+    .ep-card { display: block; height: 100%; padding: 1.1rem 1.2rem 1.1rem 3rem; border: 1px solid var(--line); background: rgba(28,26,21,.45); transition: border-color .25s, background .25s; }
+    .ep-card::before { content: ""; position: absolute; left: 1.1rem; top: 1.25rem; width: 16px; height: 16px; border: 1px solid var(--gold); background: transparent; transition: background .2s; }
+    .ep-card::after { content: ""; position: absolute; left: 1.45rem; top: 1.38rem; width: 5px; height: 9px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+    .event-pick:hover .ep-card { border-color: rgba(198,162,80,.55); }
+    .event-pick input:checked + .ep-card { border-color: var(--gold); background: rgba(198,162,80,.12); }
+    .event-pick input:checked + .ep-card::before { background: var(--gold); }
+    .event-pick input:checked + .ep-card::after { opacity: 1; }
+    .event-pick input:focus-visible + .ep-card { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+    .ep-when { display: block; color: var(--gold); font-size: .6rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .ep-card strong { display: block; margin-top: .25rem; color: var(--ivory); font: 400 1.2rem/1.2 'Playfair Display', serif; }
+    .ep-card small { display: block; margin-top: .35rem; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+    .event-picks.flash .ep-card { animation: flash 1.2s ease; }
+    @keyframes flash { 30% { border-color: var(--gold); background: rgba(198,162,80,.16); } }
+    .field select { width: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); outline: 0; background: var(--black); color: var(--cream); color-scheme: dark; }
+    .field select:focus { border-color: var(--gold); }
+    #eventForm { display: grid; gap: 1rem; }
+    .event-aside { position: sticky; top: 110px; overflow: hidden; border: 1px solid var(--line); background: rgba(28,26,21,.55); }
+    .event-aside img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: center 60%; }
+    .event-aside-copy { padding: 1.5rem 1.5rem 1.7rem; }
+    .event-aside h3 { color: var(--ivory); font-size: 1.35rem; }
+    .event-aside ul { margin: .9rem 0 0; padding: 0; list-style: none; }
+    .event-aside li { position: relative; padding: .35rem 0 .35rem 1.3rem; color: var(--muted); font-size: .9rem; }
+    .event-aside li::before { content: ""; position: absolute; left: 0; top: .95rem; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+    .event-aside p { margin-top: 1rem; color: var(--cream); font: italic 400 1.1rem 'Cormorant Garamond', serif; }
+    .event-thanks { padding: clamp(1.6rem,4vw,2.4rem); border: 1px solid var(--gold); background: radial-gradient(ellipse at 10% 0%, rgba(127,143,78,.16), transparent 60%), rgba(28,26,21,.6); }
+    .event-thanks h3 { color: var(--ivory); font-size: 1.8rem; }
+    .event-thanks h3 em { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .event-thanks p { margin-top: .7rem; color: var(--muted); }
+    .event-thanks ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .event-thanks li { padding: .5rem 0; border-bottom: 1px solid var(--line); color: var(--cream); }
+    .event-thanks li::before { content: "✓"; margin-right: .6rem; color: var(--leaf); }
+    .event-thanks .btn { margin-top: 1.5rem; }
+
     /* Certificat */
     .certificate-wrap { grid-column: 1 / -1; text-align: center; }
     .certificate { position: relative; max-width: 620px; margin: 0 auto; padding: clamp(2rem,6vw,3.4rem) clamp(1.4rem,5vw,3rem); background: radial-gradient(ellipse at 30% 20%, #f3ead6, #e3d5b6 80%); color: #3a2a1e; box-shadow: 0 30px 70px rgba(0,0,0,.5); text-align: center; }
@@ -167,6 +211,7 @@
     .stage { position: relative; display: grid; grid-template-columns: 140px 1fr; gap: 2.4rem; padding-block: 1.4rem; }
     .stage::before { content: ""; position: absolute; left: 136px; top: 2.05rem; width: 9px; height: 9px; border: 1px solid var(--gold); border-radius: 50%; background: var(--black); }
     .stage.harvest::before { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .stage.night::before { border-color: #a9b8e8; background: #1d2440; box-shadow: 0 0 12px rgba(169,184,232,.7); }
     .stage.now::before { background: var(--leaf); border-color: var(--leaf); box-shadow: 0 0 14px var(--leaf); }
     .stage.now h3::after { content: "acum în vie"; margin-left: .8rem; padding: .15rem .55rem; border: 1px solid var(--leaf); color: var(--leaf); font: 500 .55rem 'Jost', sans-serif; letter-spacing: .16em; text-transform: uppercase; vertical-align: middle; }
     .stage .when { padding-top: .35rem; color: var(--gold); font-size: .66rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
@@ -187,6 +232,8 @@
     footer { position: relative; z-index: 1; padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .72rem; }
 
     @media (max-width: 960px) {
+      .events-layout { grid-template-columns: 1fr; }
+      .event-aside { position: static; }
       .hero-grid, .request { grid-template-columns: 1fr; }
       .includes { grid-template-columns: 1fr; }
       .timeline::before { left: 4px; }
@@ -200,6 +247,7 @@
       .vine-row { grid-template-columns: 1fr; gap: .6rem; }
       .row-vines { grid-template-columns: repeat(5,minmax(0,1fr)); }
       .form-row { grid-template-columns: 1fr; }
+      .event-picks { grid-template-columns: 1fr; }
       .certificate .c-seal { width: 44px; height: 44px; right: 1.6rem; top: 1.6rem; }
     }
     @media print {
@@ -218,7 +266,19 @@
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3C14 10 12 15 12 21a8 8 0 0016 0c0-6-2-11-8-18zM20 29v8M14 37h12" stroke="#C6A250" stroke-width="1.3"/></svg>
       <span>LISANDRU<small>DeColecție</small></span>
     </a>
-    <a href="index.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.6"/></svg><span>Înapoi la poveste</span></a>
+    <nav aria-label="Meniu principal">
+      <ul class="site-nav-links" id="siteNavLinks">
+        <li><a href="index.html#poveste">Povestea</a></li>
+        <li><a href="index.html#vinul">Vinul</a></li>
+        <li><a href="soiuri.html">Soiurile</a></li>
+        <li><a href="via-familiei.html">Adoptă o viță</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="ziua1.html">Recolta</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="colectie.html" class="site-nav-cta">Explorează colecția</a></li>
+      </ul>
+      <button class="site-nav-toggle" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="siteNavLinks"><span></span><span></span><span></span></button>
+    </nav>
   </header>
 
   <main>
@@ -231,7 +291,7 @@
           <p class="lead">În via familiei de la Izvor sunt <strong><span data-total-vines>100</span> de vițe reale</strong>, numerotate rând cu rând. Alege una, dă-i un nume și devino nașul ei pentru un sezon. Noi o îngrijim, tu îi urmărești viața: poze și vești din vie, de la primii muguri până la cules.</p>
           <div class="actions">
             <a href="#alege" class="btn">Alege-ți vița</a>
-            <a href="#cum" class="btn ghost">Cum funcționează</a>
+            <a href="#evenimente" class="btn ghost">Vino în vie</a>
           </div>
         </div>
         <div>
@@ -311,20 +371,22 @@
         <p class="lead">Fiecare etapă are rostul ei și se desfășoară în ritmul anotimpurilor. La momentele marcate primești vești și poze cu vița ta.</p>
 
         <div class="timeline">
-          <div class="stage" data-months="0,1">
-            <div class="when">Ian – Feb</div>
+          <div class="stage" data-months="0,1,2">
+            <div class="when">Ian – Mar</div>
             <div>
               <h3>Tăierile în uscat</h3>
               <p>Alegem coardele care vor purta rodul și stabilim încărcătura butucului. Aici se decide calitatea întregului an.</p>
               <span class="you">Prima poză cu vița ta</span>
+              <a href="#evenimente" class="join-link" data-join="Tăierile în uscat">Vreau să particip →</a>
             </div>
           </div>
-          <div class="stage" data-months="2,3">
+          <div class="stage" data-months="3">
             <div class="when">Mar – Apr</div>
             <div>
               <h3>Legatul coardelor &amp; dezmuguritul</h3>
               <p>Coardele sunt legate pe sârme, iar vița se trezește. Apar primii muguri.</p>
               <span class="you">Primii muguri</span>
+              <a href="#evenimente" class="join-link" data-join="Legatul coardelor">Vreau să particip →</a>
             </div>
           </div>
           <div class="stage" data-months="4,5">
@@ -333,6 +395,7 @@
               <h3>Lucrările în verde &amp; înflorirea</h3>
               <p>Plivim lăstarii de prisos, legăm în verde și urmărim înflorirea, momentul în care se formează viitoarele boabe.</p>
               <span class="you">Vița în floare</span>
+              <a href="#evenimente" class="join-link" data-join="Lucrările în verde">Vreau să particip →</a>
             </div>
           </div>
           <div class="stage" data-months="6">
@@ -350,19 +413,38 @@
               <span class="you">Primii struguri colorați</span>
             </div>
           </div>
+          <div class="stage night" data-months="7">
+            <div class="when">August</div>
+            <div>
+              <h3>O noapte în vie</h3>
+              <p>Stăm seara în vie, la hamac, printre rândurile cu struguri aproape copți. Privim cerul de august și dormim acolo, sub stele, cu foșnetul viei în jur.</p>
+              <span class="you">Noaptea dinaintea culesului</span>
+              <a href="#evenimente" class="join-link" data-join="O noapte în vie">Vreau să particip →</a>
+            </div>
+          </div>
           <div class="stage harvest" data-months="8">
             <div class="when">Septembrie</div>
             <div>
               <h3>Culesul</h3>
               <p>Strugurii ajunși la maturitate sunt culeși manual și duși direct în pivniță.</p>
               <span class="you">Ziua culesului viței tale</span>
+              <a href="#evenimente" class="join-link" data-join="Culesul">Vreau să particip →</a>
             </div>
           </div>
-          <div class="stage" data-months="9,10">
-            <div class="when">Oct – Nov</div>
+          <div class="stage" data-months="9">
+            <div class="when">Octombrie</div>
             <div>
               <h3>Fermentare &amp; presare</h3>
               <p>Mustul fermentează pe boabe, își ia culoarea și structura, apoi vinul tânăr este separat și pus la odihnă.</p>
+            </div>
+          </div>
+          <div class="stage harvest" data-months="10">
+            <div class="when">Noiembrie</div>
+            <div>
+              <h3>Tulburelul</h3>
+              <p>Primul vin al anului, încă brut și tulbure, abia ieșit din fermentare. Îl gustăm împreună, în pivniță, și aflăm ce fel de an a fost.</p>
+              <span class="you">Primul vin din via ta</span>
+              <a href="#evenimente" class="join-link" data-join="Tulburelul">Vreau să particip →</a>
             </div>
           </div>
           <div class="stage" data-months="11">
@@ -373,6 +455,103 @@
               <span class="you">Rămas-bun de sezon</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENIMENTE -->
+    <section class="block" id="evenimente">
+      <div class="container">
+        <div class="events-head">
+          <div>
+            <span class="eyebrow">Vino în vie · Sezonul <span data-vine-season>2027</span></span>
+            <h2>Pune și tu mâna <em>pe foarfecă.</em></h2>
+            <p class="lead">De câteva ori pe an chemăm prietenii viei la lucru, alături de familie: tăiem, legăm, îngrijim și culegem împreună. În august petrecem o noapte în vie, iar în noiembrie ne strângem la primul tulburel. Alege etapele la care vrei să vii, iar noi îți scriem din timp data exactă.</p>
+          </div>
+        </div>
+
+        <div class="events-layout">
+          <form id="eventForm" novalidate aria-label="Înscriere la evenimentele din vie">
+            <fieldset class="event-picks">
+              <legend>La ce vrei să participi? *</legend>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="Tăierile în uscat" />
+                <span class="ep-card"><span class="ep-when">Ian – Mar</span><strong>Tăierile în uscat</strong><small>Alegem coardele care vor purta rodul anului.</small></span>
+              </label>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="Legatul coardelor" />
+                <span class="ep-card"><span class="ep-when">Mar – Apr</span><strong>Legatul coardelor</strong><small>Prindem coardele pe sârme, chiar când vița se trezește.</small></span>
+              </label>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="Lucrările în verde" />
+                <span class="ep-card"><span class="ep-when">Mai – Iun</span><strong>Lucrările în verde</strong><small>Plivim lăstarii și legăm în verde, înainte de înflorire.</small></span>
+              </label>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="O noapte în vie" />
+                <span class="ep-card"><span class="ep-when">August</span><strong>O noapte în vie</strong><small>Seara la hamac, sub stele, și somn printre rândurile de vie.</small></span>
+              </label>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="Culesul" />
+                <span class="ep-card"><span class="ep-when">Septembrie</span><strong>Culesul</strong><small>Ziua cea mare: strugurii pleacă din vie spre pivniță.</small></span>
+              </label>
+              <label class="event-pick">
+                <input type="checkbox" name="events" value="Tulburelul" />
+                <span class="ep-card"><span class="ep-when">Noiembrie</span><strong>Tulburelul</strong><small>Primul vin al anului, încă brut, gustat împreună în pivniță.</small></span>
+              </label>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="evName">Numele tău *</label>
+                <input id="evName" name="name" type="text" maxlength="120" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="evEmail">Email *</label>
+                <input id="evEmail" name="email" type="email" maxlength="160" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="evPhone">Telefon <small>(opțional, pentru ziua evenimentului)</small></label>
+                <input id="evPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="evPeople">Câte persoane veniți?</label>
+                <select id="evPeople" name="people">
+                  <option value="1">Doar eu</option>
+                  <option value="2">2 persoane</option>
+                  <option value="3">3 persoane</option>
+                  <option value="4">4 persoane</option>
+                  <option value="5">5 persoane</option>
+                  <option value="6">6 sau mai multe</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="evMessage">Ceva ce ar trebui să știm? <small>(opțional)</small></label>
+              <textarea id="evMessage" name="message" maxlength="1500" placeholder="ex: vin cu copiii, nu am mai lucrat în vie, aș vrea să văd și pivnița"></textarea>
+            </div>
+            <label class="consent-field" for="evConsent">
+              <input id="evConsent" name="consent" type="checkbox" required />
+              <span>Sunt de acord ca LISANDRU să mă contacteze pe email sau telefon despre evenimentele alese. Datele nu sunt folosite în alt scop și pot cere oricând ștergerea lor.</span>
+            </label>
+            <div><button class="btn" type="submit" id="eventSubmit">Vreau să particip</button></div>
+            <p class="feedback" id="eventFeedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="event-aside">
+            <img src="img/via-izvor.webp" alt="Rânduri de vie la Izvor, la apus" loading="lazy" />
+            <div class="event-aside-copy">
+              <h3>Cum decurge o zi în vie</h3>
+              <ul>
+                <li>Ne strângem dimineața, la marginea viei de la Izvor.</li>
+                <li>Îți arătăm ce și cum se lucrează. Nu ai nevoie de experiență.</li>
+                <li>Lucrăm cot la cot cu familia, în ritmul fiecăruia.</li>
+                <li>Dacă ai adoptat o viță, treci și pe la ea.</li>
+              </ul>
+              <p>Ia-ți haine comode, încălțăminte de teren și poftă de vorbă. Pentru noaptea în vie, adu și un sac de dormit.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -396,8 +575,12 @@
             <p>Un sezon viticol: din iarnă, de la tăieri, până la cules și la odihna de după. La final te întrebăm dacă vrei să rămâi alături de vița ta și în anul următor.</p>
           </details>
           <details>
+            <summary>Pot veni în vie?</summary>
+            <p>Da, la lucrările de peste an: tăieri, legat, lucrări în verde și cules. În august poți petrece o noapte în vie, la hamac, iar în noiembrie ne strângem la tulburel. Înscrie-te în <a href="#evenimente">formularul „Vino în vie”</a> și îți scriem din timp data și locul de întâlnire.</p>
+          </details>
+          <details>
             <summary>Ce se întâmplă cu datele mele?</summary>
-            <p>Folosim numele și emailul doar ca să-ți trimitem vești și poze despre vița ta. Nu le dăm nimănui și poți cere oricând ștergerea lor.</p>
+            <p>Folosim numele, emailul și, dacă ni-l dai, telefonul doar ca să-ți trimitem vești despre vița ta și despre evenimentele la care te-ai înscris. Nu le dăm nimănui și poți cere oricând ștergerea lor.</p>
           </details>
           <details>
             <summary>Unde pot vedea imagini din vie?</summary>
@@ -467,12 +650,12 @@
 
     // ---- Etapa curentă din vie ----
     const month = new Date().getMonth();
-    document.querySelectorAll('.stage').forEach(stage => {
-      if (stage.dataset.months.split(',').map(Number).includes(month)) {
-        stage.classList.add('now');
-        $('nowStage').textContent = stage.querySelector('h3').textContent;
-      }
-    });
+    const currentStage = [...document.querySelectorAll('.stage')]
+      .find(stage => stage.dataset.months.split(',').map(Number).includes(month));
+    if (currentStage) {
+      currentStage.classList.add('now');
+      $('nowStage').textContent = currentStage.querySelector('h3').textContent;
+    }
 
     // ---- Vițele mele (salvate în browser) ----
     function readMyVines() {
@@ -687,6 +870,88 @@
     if (mine.size) {
       $('pickerNote').textContent = `Ai adoptat deja ${mine.size === 1 ? 'vița' : 'vițele'} ${[...mine.keys()].map(pad).join(', ')}. Apasă pe ea ca să-ți revezi certificatul.`;
     }
+
+    // ---- Înscriere la evenimentele din vie ----
+    const eventForm = $('eventForm');
+    const eventPicks = eventForm.querySelector('.event-picks');
+
+    document.querySelectorAll('.join-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const box = eventForm.querySelector(`input[name="events"][value="${link.dataset.join}"]`);
+        if (box) box.checked = true;
+        eventPicks.classList.remove('flash');
+        void eventPicks.offsetWidth;
+        eventPicks.classList.add('flash');
+      });
+    });
+
+    function showEventThanks(name, events) {
+      const thanks = document.createElement('div');
+      thanks.className = 'event-thanks';
+      thanks.setAttribute('tabindex', '-1');
+      thanks.innerHTML = '<h3>Te așteptăm <em>în vie!</em></h3><p class="et-name"></p><ul></ul><p>Îți scriem pe email data exactă și locul de întâlnire, cu câteva zile înainte de fiecare eveniment.</p><button type="button" class="btn ghost">Înscrie încă o persoană</button>';
+      thanks.querySelector('.et-name').textContent = `Mulțumim, ${name}! Te-am trecut pe lista pentru:`;
+      const list = thanks.querySelector('ul');
+      events.forEach(ev => { const li = document.createElement('li'); li.textContent = ev; list.appendChild(li); });
+      thanks.querySelector('button').addEventListener('click', () => {
+        thanks.remove();
+        eventForm.hidden = false;
+        $('evName').focus();
+      });
+      eventForm.hidden = true;
+      eventForm.after(thanks);
+      thanks.focus({ preventScroll: true });
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    eventForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const feedback = $('eventFeedback');
+      const data = new FormData(eventForm);
+      const events = data.getAll('events');
+      if (!events.length) {
+        feedback.textContent = 'Alege cel puțin un eveniment la care vrei să vii.';
+        eventPicks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (!eventForm.checkValidity()) {
+        const firstInvalid = eventForm.querySelector(':invalid');
+        feedback.textContent = firstInvalid && firstInvalid.type === 'checkbox'
+          ? 'Bifează acordul ca să te putem anunța.'
+          : 'Completează numele și o adresă de email validă.';
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+      if (!db) { feedback.textContent = 'Momentan nu ne putem conecta. Încearcă din nou puțin mai târziu.'; return; }
+
+      const name = String(data.get('name') || '').trim();
+      const button = $('eventSubmit');
+      button.disabled = true;
+      feedback.textContent = 'Se trimite înscrierea...';
+      try {
+        const { error } = await db.from('inscrieri_evenimente').insert({
+          sezon: vineSeasonYear,
+          evenimente: events,
+          nume: name,
+          email: String(data.get('email') || '').trim(),
+          telefon: String(data.get('phone') || '').trim() || null,
+          persoane: Number(data.get('people')) || 1,
+          mesaj: String(data.get('message') || '').trim() || null,
+          consimtamant: data.get('consent') === 'on'
+        });
+        if (error) throw error;
+        eventForm.reset();
+        feedback.textContent = '';
+        showEventThanks(name, events);
+      } catch (error) {
+        console.error('Înscrierea nu a putut fi trimisă.', error);
+        feedback.textContent = error && (error.code === 'PGRST205' || error.code === '42P01')
+          ? 'Înscrierile se deschid în curând. Revino peste puțin timp.'
+          : 'Nu am reușit să trimitem înscrierea. Încearcă din nou puțin mai târziu.';
+      } finally {
+        button.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
