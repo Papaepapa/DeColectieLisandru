@@ -10,7 +10,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LISANDRU DeColecție – Picături din cer" />
   <meta property="og:description" content="100 de sticle numerotate, 100 de povești. Povestea unei vii de familie din Izvor, Dolj." />
-  <meta property="og:image" content="img/afis-lisandru.webp" />
+  <meta property="og:image" content="img/og-lisandru.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:locale" content="ro_RO" />
 
   <title>LISANDRU DeColecție – Picături din cer</title>
@@ -171,12 +174,22 @@
       transition: background .5s ease, padding .5s ease, border-color .5s ease;
       border-bottom: 1px solid transparent;
     }
-    #navbar.scrolled {
+    #navbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: rgba(14,13,12,.82);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
+    #navbar.scrolled {
       padding-block: 1rem;
       border-bottom: 1px solid var(--line);
     }
+    #navbar.scrolled::before { opacity: 1; }
     .brand {
       display: flex;
       align-items: center;
@@ -516,6 +529,11 @@
     .vinul-meta .item { text-align: center; }
     .vinul-meta .k { font-family:'Playfair Display',serif; font-size: 2rem; color: var(--gold); }
     .vinul-meta .l { font-size:.66rem; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-top:.4rem; }
+    .vinul-meta .item-link { display: block; transition: transform .3s; }
+    .vinul-meta .item-link:hover { transform: translateY(-3px); }
+    .vinul-meta .discover { display: inline-block; margin-top: .6rem; padding-bottom: 2px; border-bottom: 1px solid var(--gold); color: var(--gold); font-size: .62rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .spec-link { color: var(--gold); border-bottom: 1px solid var(--gold-dim); white-space: nowrap; transition: border-color .25s; }
+    .spec-link:hover { border-color: var(--gold); }
 
     /* =========================================================
        FILOSOFIA
@@ -800,6 +818,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#poveste">Povestea</a></li>
       <li><a href="#vinul">Vinul</a></li>
+      <li><a href="soiuri.html">Soiurile</a></li>
       <li><a href="via-familiei.html">Adoptă o viță</a></li>
       <li><a href="galerie.html">Galerie</a></li>
       <li><a href="ziua1.html">Recolta</a></li>
@@ -901,10 +920,11 @@
           <div class="k">Nr.</div>
           <div class="l">Fiecare sticlă numerotată</div>
         </div>
-        <div class="item">
+        <a class="item item-link" href="soiuri.html">
           <div class="k">Roșu</div>
-          <div class="l">Cabernet Sauvignon, sec</div>
-        </div>
+          <div class="l">Din soiurile viei</div>
+          <span class="discover">Descoperă →</span>
+        </a>
         <div class="item">
           <div class="k">Izvor</div>
           <div class="l">Dolj · Oltenia</div>
@@ -971,7 +991,7 @@
 
           <ul class="spec-list">
             <li><span>Tip</span><span>Vin roșu sec de familie</span></li>
-            <li><span>Soi</span><span>Cabernet Sauvignon</span></li>
+            <li><span>Soiuri</span><span>Ananas, Novă, Țâța oii și altele · <a class="spec-link" href="soiuri.html">Descoperă →</a></span></li>
             <li><span>Origine</span><span>Izvor · Dolj · Oltenia</span></li>
             <li><span>Lot</span><span>01 · <span data-total-bottles>100</span> de sticle</span></li>
             <li><span>Volum</span><span>750 ml</span></li>
@@ -1127,6 +1147,7 @@
         <div class="footer-col">
           <h4>Explorează</h4>
           <a href="colectie.html">Colecția de sticle</a>
+          <a href="soiuri.html">Soiurile viei</a>
           <a href="via-familiei.html">Adoptă o viță</a>
           <a href="ziua1.html">Povestea recoltei</a>
           <a href="galerie.html">Galerie foto</a>
